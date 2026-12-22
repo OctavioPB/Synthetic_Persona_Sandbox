@@ -1,4 +1,7 @@
-FROM python:3.15-slim
+# Keep in step with CI (PYTHON_VERSION in .github/workflows/ci.yml). The locked
+# dependencies have no wheels for newer Pythons yet, and the slim image cannot
+# compile them, so a bump here must come with a lockfile and CI change.
+FROM python:3.11-slim
 
 WORKDIR /app
 
