@@ -94,7 +94,7 @@ jobs:
             --namespace=spb \
             --env-from=configmap/spb-config-staging \
             --env-from=secret/spb-secrets \
-            -- uv run python -m api.migrate
+            -- python -m api.migrate
         env:
           KUBECONFIG: /tmp/kubeconfig
 
@@ -182,7 +182,7 @@ jobs:
             --namespace=spb \
             --env-from=configmap/spb-config \
             --env-from=secret/spb-secrets \
-            -- uv run python -m api.migrate
+            -- python -m api.migrate
         env:
           KUBECONFIG: /tmp/kubeconfig
 

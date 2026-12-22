@@ -27,7 +27,7 @@ spec:
         - name: worker
           image: ghcr.io/opb/spb-api:latest
           imagePullPolicy: Always
-          command: ["uv", "run", "python", "-m", "api.worker"]
+          command: ["python", "-m", "api.worker"]
           envFrom:
             - configMapRef:
                 name: spb-config
