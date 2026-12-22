@@ -94,7 +94,7 @@ jobs:
             --namespace=spb \
             --env-from=configmap/spb-config-staging \
             --env-from=secret/spb-secrets \
-            -- uv run python -m api.migrate
+            -- python -m api.migrate
         env:
           KUBECONFIG: /tmp/kubeconfig
 
@@ -182,7 +182,7 @@ jobs:
             --namespace=spb \
             --env-from=configmap/spb-config \
             --env-from=secret/spb-secrets \
-            -- uv run python -m api.migrate
+            -- python -m api.migrate
         env:
           KUBECONFIG: /tmp/kubeconfig
 
@@ -241,7 +241,10 @@ jobs:
     name: Rollback → Production
     needs: deploy-production
     runs-on: ubuntu-latest
-    if: failure()
+    # Only when the production deploy itself failed. A bare failure() is also true
+    # when an earlier job (e.g. the image build on a main push) failed, which
+    # rolled back production even though nothing had been deployed there.
+    if: failure() && needs.deploy-production.result == 'failure'
     environment: production
 
     steps:

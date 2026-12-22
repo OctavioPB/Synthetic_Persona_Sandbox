@@ -41,5 +41,6 @@ API_REQUEST_LATENCY = Histogram(
     "spb_api_request_latency_seconds",
     "FastAPI handler latency by route.",
     labelnames=["method", "path", "status_code"],
-    buckets=(0.01, 0.05, 0.1, 0.25, 0.5, 1.0, 2.5, 5.0),
+    # 2.0 is the latency SLO; the k8s burn-rate alerts read the le="2" bucket.
+    buckets=(0.01, 0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 2.5, 5.0),
 )
