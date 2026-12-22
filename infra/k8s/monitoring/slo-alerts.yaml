@@ -19,9 +19,9 @@ spec:
         - alert: SPBApiLatencySLOBurn1h
           expr: |
             (
-              sum(rate(api_request_latency_seconds_bucket{job="spb-api", le="2"}[1h]))
+              sum(rate(spb_api_request_latency_seconds_bucket{job="spb-api", le="2"}[1h]))
               /
-              sum(rate(api_request_latency_seconds_count{job="spb-api"}[1h]))
+              sum(rate(spb_api_request_latency_seconds_count{job="spb-api"}[1h]))
             ) < 0.995
           for: 5m
           labels:
@@ -35,9 +35,9 @@ spec:
         - alert: SPBApiLatencySLOBurn6h
           expr: |
             (
-              sum(rate(api_request_latency_seconds_bucket{job="spb-api", le="2"}[6h]))
+              sum(rate(spb_api_request_latency_seconds_bucket{job="spb-api", le="2"}[6h]))
               /
-              sum(rate(api_request_latency_seconds_count{job="spb-api"}[6h]))
+              sum(rate(spb_api_request_latency_seconds_count{job="spb-api"}[6h]))
             ) < 0.995
           for: 15m
           labels:
@@ -54,9 +54,9 @@ spec:
         - alert: SPBSimulationErrorRateSLOBurn1h
           expr: |
             (
-              sum(rate(simulation_total{status="failed"}[1h]))
+              sum(rate(spb_simulation_errors_total[1h]))
               /
-              sum(rate(simulation_total[1h]))
+              sum(rate(spb_simulation_requests_total[1h]))
             ) > 0.02
           for: 5m
           labels:
@@ -68,7 +68,7 @@ spec:
             runbook_url: "https://github.com/opb/spb/wiki/Runbooks#simulation-failure"
 
         - alert: SPBSimulationQueueDepthHigh
-          expr: queue_depth > 50
+          expr: spb_simulation_queue_depth > 50
           for: 10m
           labels:
             severity: warning
@@ -92,9 +92,9 @@ spec:
 
         - alert: SPBHighErrorRate
           expr: |
-            sum(rate(api_request_latency_seconds_count{status_code=~"5.."}[5m]))
+            sum(rate(spb_api_request_latency_seconds_count{status_code=~"5.."}[5m]))
             /
-            sum(rate(api_request_latency_seconds_count[5m]))
+            sum(rate(spb_api_request_latency_seconds_count[5m]))
             > 0.05
           for: 3m
           labels:
