@@ -39,8 +39,22 @@ The production and staging values live in `infra/k8s/configmap.yaml`. Staging ru
 
 The manifests deploy the API, worker and dashboard only. PostgreSQL, Redis, Kafka and
 Qdrant must already run in the cluster at the hosts named in `infra/k8s/configmap.yaml`
-(for example `postgres.spb.svc.cluster.local`). Apply the migrations to the database
-before the first deploy.
+(for example `postgres.spb.svc.cluster.local`).
+
+Migrations are applied by `python -m api.migrate`, which runs every file in
+`migrations/` in name order. They are all safe to re-run. The deploy workflow runs this
+from the API image before each rollout. To run it by hand:
+
+```bash
+kubectl run spb-migrate --rm -i --restart=Never -n spb \
+  --image=ghcr.io/<owner>/spb-api:<tag> \
+  --env-from=configmap/spb-config --env-from=secret/spb-secrets \
+  -- python -m api.migrate
+```
+
+The API image carries `api/`, `ml/`, `ingestion/` and `migrations/`, and puts its
+virtualenv on `PATH`. Run commands in it directly, not through `uv run`: uv writes to its
+cache on start, which fails on the API pod's read-only root filesystem.
 
 Apply the manifests in order:
 

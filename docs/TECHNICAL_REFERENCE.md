@@ -92,6 +92,7 @@ synthetic-persona-sandbox/
 │   ├── workers/
 │   │   └── simulation_worker.py  # ARQ job: persona inference, writes the result
 │   ├── main.py                   # FastAPI app, middleware, router registration
+│   ├── migrate.py                # Applies migrations/ (python -m api.migrate)
 │   └── worker.py                 # Worker entry point (python -m api.worker)
 │
 ├── dashboard/                    # React + TypeScript frontend
@@ -173,7 +174,7 @@ synthetic-persona-sandbox/
 │
 ├── infra/
 │   ├── docker/
-│   │   ├── Dockerfile.api        # Python 3.11-slim + uv (matches CI)
+│   │   ├── Dockerfile.api        # Python 3.11-slim + uv (matches CI); API and worker
 │   │   ├── Dockerfile.dashboard  # Node 20 builder → nginx:1.31-alpine
 │   │   ├── nginx.conf
 │   │   ├── prometheus.yml
