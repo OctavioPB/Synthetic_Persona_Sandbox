@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Synthetic Persona Sandbox: una revisión académica, primera edición</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #003366; --primary-80: #1A4D80; --primary-60: #336699; --primary-30: #99BBDD; --primary-10: #E0EAF4;
+  --gold: #C8982A; --gold-light: #E8C46A; --dark: #1C1C2E; --mid: #6B7280; --light: #F4F6F9; --white: #FFFFFF;
+  --green: #27B97C; --green-ice: #E0F7EF; --red: #E03448; --red-ice: #FDE7EA; --orange: #F07020; --orange-ice: #FEF0E6;
+  --purple: #7C4DBD; --purple-ice: #EFE8F8;
+  --fd: 'Fraunces', Georgia, serif; --fb: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+@page { size: Letter; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--white); color: var(--dark); font-family: var(--fb);
+  font-size: 9.1pt; line-height: 1.43; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 8.5in; height: 11in; padding: 0.5in 0.6in 0.66in; position: relative; overflow: hidden;
+  page-break-after: always; break-after: page; }
+.page::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--gold)); }
+.foot { position: absolute; bottom: 0.32in; left: 0.62in; right: 0.62in; display: flex; justify-content: space-between;
+  font-size: 7.2pt; color: var(--mid); border-top: 1px solid var(--primary-10); padding-top: 5px; }
+.foot b { font-family: var(--fd); color: var(--primary); font-weight: 600; letter-spacing: .5px; }
+.foot b i { color: var(--gold); }
+.eyebrow { font-size: 7.4pt; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold); font-weight: 600;
+  display: flex; align-items: center; gap: 10px; margin: 0 0 4px; }
+.eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--gold); display: inline-block; }
+h1 { font-family: var(--fd); font-weight: 300; font-size: 19pt; line-height: 1.1; color: var(--primary); margin: 0 0 6px; }
+h1 em { font-style: italic; color: var(--gold); }
+h2 { font-family: var(--fd); font-weight: 400; font-size: 11.6pt; color: var(--primary); margin: 8px 0 2px; }
+h3 { font-size: 9.6pt; font-weight: 600; color: var(--primary-80); margin: 8px 0 2px; }
+p { margin: 0 0 5px; text-align: justify; hyphens: auto; }
+.lead { font-size: 9.7pt; color: var(--primary-80); margin-bottom: 6px; }
+code, .mono { font-family: 'Cascadia Mono', Consolas, 'Courier New', monospace; font-size: 8.2pt; color: var(--primary-80);
+  background: var(--primary-10); padding: 0 3px; border-radius: 3px; }
+table { width: 100%; border-collapse: collapse; font-size: 7.8pt; margin: 3px 0 6px; }
+th { background: var(--primary); color: #fff; font-weight: 500; font-size: 6.9pt; letter-spacing: 1.1px; text-transform: uppercase;
+  text-align: left; padding: 3px 5px; }
+td { padding: 2.6px 5px; border-bottom: 1px solid var(--primary-10); vertical-align: top; }
+tr:nth-child(even) td { background: #F7FAFD; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.cap { font-size: 7.6pt; color: var(--mid); margin: -2px 0 8px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.box { background: var(--primary-10); border-left: 3px solid var(--primary); padding: 7px 11px; border-radius: 0 6px 6px 0; margin: 6px 0 8px; }
+.box.gold { background: #FBF4E4; border-left-color: var(--gold); }
+.box.red { background: var(--red-ice); border-left-color: var(--red); }
+.box.green { background: var(--green-ice); border-left-color: var(--green); }
+.box h4 { margin: 0 0 3px; font-size: 7.2pt; letter-spacing: 2.4px; text-transform: uppercase; color: var(--primary); }
+.box.gold h4 { color: #8A6512; } .box.red h4 { color: #9B1C2C; } .box.green h4 { color: #0D5C3A; }
+.box p, .box li { font-size: 8.1pt; margin-bottom: 2px; }
+ul, ol { margin: 0 0 6px 16px; padding: 0; } li { margin-bottom: 2px; }
+.badge { display: inline-block; padding: 0 7px; border-radius: 10px; font-size: 7pt; font-weight: 600; white-space: nowrap; }
+.b-acc { background: var(--green-ice); color: #0D5C3A; } .b-rej { background: var(--red-ice); color: #9B1C2C; }
+.b-pro { background: var(--orange-ice); color: #8A3A08; } .b-sup { background: #ECEEF2; color: #4B5563; }
+.b-na { background: var(--purple-ice); color: #4B2A85; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0; }
+.stat { background: var(--light); border-radius: 6px; padding: 7px 9px; }
+.stat .v { font-family: var(--fd); font-size: 17pt; font-weight: 300; color: var(--dark); line-height: 1; }
+.stat .v small { font-size: 8pt; color: var(--gold); font-family: var(--fb); }
+.stat .l { font-size: 6.8pt; letter-spacing: 1.6px; text-transform: uppercase; color: var(--mid); margin-top: 3px; }
+.bar { display: flex; align-items: center; gap: 8px; margin: 3px 0; font-size: 7.8pt; }
+.bar .lab { width: 190px; text-align: right; color: var(--mid); flex-shrink: 0; }
+.bar .track { flex: 1; height: 15px; background: var(--light); border-radius: 3px; overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 3px; color: #fff; font-size: 7pt; font-weight: 600; display: flex; align-items: center; padding-left: 6px; }
+.flow { display: flex; flex-wrap: wrap; gap: 5px; align-items: stretch; margin: 6px 0; }
+.flow .st { flex: 1 1 0; min-width: 0; background: var(--primary-10); border-radius: 5px; padding: 5px 6px; font-size: 7.2pt; line-height: 1.3; }
+.flow .st b { display: block; color: var(--primary); font-size: 7.6pt; }
+.flow .st.g { background: #FBF4E4; } .flow .st.r { background: var(--red-ice); } .flow .st.gr { background: var(--green-ice); }
+.flow .ar { align-self: center; color: var(--gold); font-weight: 700; }
+img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px; display: block; }
+.fig { margin: 4px 0 8px; }
+/* cover */
+.cover { background: var(--primary); color: #fff; padding: 0.9in 0.8in;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 48px 48px; }
+.cover::before { height: 6px; }
+.cover .series { font-size: 8pt; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light); }
+.cover h1 { color: #fff; font-size: 34pt; margin-top: 1.2in; }
+.cover h1 em { color: var(--gold-light); }
+.cover .sub { font-family: var(--fd); font-weight: 300; font-size: 13pt; color: #D7E3F0; max-width: 5.6in; margin-top: 14px; }
+.cover .ed { display: inline-block; margin-top: 22px; border: 1px solid var(--gold); color: var(--gold-light); padding: 4px 12px;
+  border-radius: 14px; font-size: 8pt; letter-spacing: 2.5px; text-transform: uppercase; }
+.cover .meta { position: absolute; bottom: 0.9in; left: 0.8in; right: 0.8in; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 20px; }
+.cover .meta .k { font-size: 7pt; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px; }
+.cover .meta .vv { font-size: 10pt; color: #fff; } .cover .meta .vv span { display: block; font-size: 8.5pt; color: #B8CBE0; }
+.cover .mono-mark { position: absolute; top: 0.85in; right: 0.8in; font-family: var(--fd); font-weight: 600; font-size: 22pt; color: #fff; }
+.cover .mono-mark i { color: var(--gold-light); }
+.cover .disc { margin-top: 26px; max-width: 5.8in; font-size: 8.4pt; color: #C9D7E6; border-left: 2px solid var(--gold); padding-left: 12px; }
+.toc { columns: 1; font-size: 9pt; }
+.toc div { display: flex; gap: 8px; padding: 3.2px 0; border-bottom: 1px dotted var(--primary-30); }
+.toc div span:first-child { width: 26px; color: var(--gold); font-weight: 600; }
+.toc div span:nth-child(2) { flex: 1; } .toc div span:last-child { color: var(--mid); }
+.kw { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.kw span { font-size: 7pt; padding: 1px 8px; border-radius: 10px; background: var(--primary-10); color: var(--primary-80); }
+.small { font-size: 8pt; } .muted { color: var(--mid); }
+.page.tight { font-size: 8.75pt; line-height: 1.38; }
+.page.tight table { font-size: 7.5pt; } .page.tight td { padding: 2.2px 5px; }
+.page.tight .box p, .page.tight .box li { font-size: 7.8pt; }
+
+.cols .fig .cap { margin-top: 3px; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="series">OPB Reference Series · Revisión académica</div>
+  <div class="mono-mark">O<i>PB</i></div>
+  <h1>¿Predice la persona<br>a la variante ganadora?<br><em>Primera edición</em></h1>
+  <div class="sub">Una revisión de ingeniería y de evaluación del Synthetic Persona Sandbox, una plataforma multiempresa que pide a un modelo
+    de lenguaje reaccionar a variantes de marketing como lo haría un segmento de audiencia descrito, medida contra 200 pruebas A/B reales
+    de titulares cuyo ganador se conoce.</div>
+  <div class="ed">Edición 1 · estado del repositorio al 22 de diciembre de 2026</div>
+  <div class="disc">Este documento es una revisión técnica y crítica, no una propuesta comercial. Cada cifra proviene de los registros de
+    corridas del propio proyecto (<span class="mono" style="background:transparent;color:#E8C46A">data/upworthy/runs/</span>), de su código
+    y de la investigación publicada que se cita en las referencias. La mayor parte del endurecimiento, el arnés de evaluación y la
+    documentación los produjo un agente de programación con IA a petición del propietario. Las cifras de ordenamiento y de clics capturados
+    del capítulo 12 se calcularon para esta revisión y son exploratorias.</div>
+  <div class="meta">
+    <div><div class="k">Autor</div><div class="vv">Octavio Pérez Bravo<span>Data &amp; AI Strategy Architect</span></div></div>
+    <div><div class="k">Sistema estudiado</div><div class="vv">Synthetic Persona Sandbox<span>Repositorio al 22 dic 2026</span></div></div>
+    <div><div class="k">Fecha</div><div class="vv">Diciembre de 2026<span>Edición 1</span></div></div>
+  </div>
+</section>
+
+
+<section class="page tight" id="sabs">
+  <div class="eyebrow">Contenido</div>
+  <h1>Índice</h1>
+  <div class="toc">
+    <div><span>—</span><span>Resumen</span><span class="tp" data-ref="sabs"></span></div>
+    <div><span>1</span><span>Introducción: problema, preguntas de investigación y alcance</span><span class="tp" data-ref="s1"></span></div>
+    <div><span>2</span><span>Contexto: el costo de probar y el historial de los encuestados sintéticos</span><span class="tp" data-ref="s2"></span></div>
+    <div><span>3</span><span>Valor de negocio: hipótesis, mecanismos, costos y cómo demostrarlo</span><span class="tp" data-ref="s3"></span></div>
+    <div><span>4</span><span>Marco teórico: obtención de puntajes, ordenamiento, estadística y decisiones</span><span class="tp" data-ref="s4"></span></div>
+    <div><span>5</span><span>Metodología: ciencia del diseño, auditorías e higiene de protocolo</span><span class="tp" data-ref="s5"></span></div>
+    <div><span>6</span><span>Arquitectura: dos caminos hacia el modelo</span><span class="tp" data-ref="s6"></span></div>
+    <div><span>7</span><span>El perímetro: multiempresa, privacidad y protecciones de producción</span><span class="tp" data-ref="s7"></span></div>
+    <div><span>8</span><span>Inferencia con persona: prompt, objetivo, medio y puntaje</span><span class="tp" data-ref="s8"></span></div>
+    <div><span>9</span><span>Endurecimiento: lo que encontraron dos auditorías</span><span class="tp" data-ref="s9"></span></div>
+    <div><span>10</span><span>Diseño de la evaluación: el archivo de Upworthy como verdad de referencia</span><span class="tp" data-ref="s10"></span></div>
+    <div><span>11</span><span>Resultados: tres modelos, cinco prompts</span><span class="tp" data-ref="s11"></span></div>
+    <div><span>12</span><span>Análisis exploratorio: forma del puntaje, ordenamiento y clics capturados</span><span class="tp" data-ref="s12"></span></div>
+    <div><span>13</span><span>La superficie del producto</span><span class="tp" data-ref="s13"></span></div>
+    <div><span>14</span><span>Revisión crítica: amenazas a la validez y límites</span><span class="tp" data-ref="s14"></span></div>
+    <div><span>15</span><span>Hoja de ruta de investigación: técnicas y reglas de decisión</span><span class="tp" data-ref="s15"></span></div>
+    <div><span>16</span><span>Conclusión: respuestas a las preguntas de investigación y valor real</span><span class="tp" data-ref="s16"></span></div>
+    <div><span>—</span><span>Referencias</span><span class="tp" data-ref="sref"></span></div>
+  </div>
+  <div class="eyebrow" style="margin-top:10px">Resumen</div>
+  <p>Los encuestados sintéticos, modelos de lenguaje a los que se pide responder como miembros de una población, se ofrecen como una forma de
+    probar el marketing antes de gastar. Esta revisión examina el Synthetic Persona Sandbox, una plataforma que construye una persona a partir
+    de la definición de un segmento, le muestra un estímulo (texto de anuncio, un cambio de precio o una promoción) y convierte su respuesta en
+    un puntaje de 0 a 1 para comparar variantes. Describe el sistema tal como está construido (FastAPI, un worker asíncrono, ingesta en Kafka
+    con anonimización, Airflow, un dashboard en React y manifiestos de Kubernetes), los defectos que encontraron dos auditorías y una evaluación
+    contra el Upworthy Research Archive.</p>
+  <p>En 200 pruebas de titulares con un ganador claro, el prompt de persona de la aplicación, redactado en torno a la compra, eligió al ganador
+    real en el 27.8&nbsp;% de las pruebas con Qwen 3 4B, frente al 28.6&nbsp;% de una elección al azar. Redactar el resultado en términos de clic lo subió
+    al 36.0&nbsp;% (+8.3 puntos, intervalo del 95&nbsp;% de +3.2 a +13.5). Un prompt simple, sin persona, alcanzó el 39.9&nbsp;%. Gemma 4 26B dio el mismo
+    orden con niveles más bajos; Claude Sonnet 4.6, el modelo que llama la aplicación, solo se ha corrido en diez pruebas. Medida por el
+    ordenamiento de todos los titulares y por los clics capturados, la persona con redacción de compra no se distingue del azar. El hallazgo
+    central es que la ingeniería ya es lo bastante sólida para medir la promesa del producto, y la medición todavía no la respalda: la persona no
+    supera a un prompt simple, lo que coincide con el trabajo publicado. La revisión propone pasar la promesa de la predicción a un
+    descubrimiento más rápido y barato, y un plan por fases para probarla.</p>
+  <div class="kw"><span>encuestados sintéticos</span><span>prompts de persona</span><span>pruebas A/B</span><span>evaluación de LLM</span>
+    <span>intervalos bootstrap</span><span>bandidos multibrazo</span><span>privacidad desde el diseño</span><span>multiempresa</span><span>analítica de marketing</span></div>
+  <div class="foot"><b>O<i>PB</i></b><span>Synthetic Persona Sandbox · Una revisión académica · O. Pérez Bravo</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s1">
+  <div class="eyebrow">01 · Introducción</div>
+  <h1>Un puntaje solo vale <em>lo que predice</em></h1>
+  <p class="lead">Quien compara cuatro variantes quiere saber cuál preferirá la gente real. Un número de 0 a 1 que suena plausible pero no sigue
+    esa preferencia es peor que no tener número, porque se le cree.</p>
+  <h2>1.1 Motivación</h2>
+  <p>Las pruebas A/B en vivo miden el comportamiento real, pero necesitan tráfico, presupuesto y semanas, y la variante perdedora gasta dinero
+    mientras dura la prueba. Por debajo de cierto presupuesto, muchas decisiones entre variantes se toman por intuición. Los modelos de lenguaje
+    ofrecen un atajo tentador: describir a la audiencia, mostrarle las variantes al modelo y leer cuál prefiere "la audiencia". Estudios desde
+    2023 muestran que los modelos reproducen algunos patrones humanos agregados [1–4]; otros muestran que aplanan y representan mal a los grupos
+    [5, 6]. Si un prompt de persona puede elegir la variante ganadora de una campaña real es una pregunta empírica, y se puede responder, porque
+    existen archivos de pruebas reales [7].</p>
+  <h2>1.2 Planteamiento del problema</h2>
+  <p>El proyecto construye una plataforma que convierte la definición de un segmento en una persona, puntúa estímulos de marketing con un modelo
+    de lenguaje y ordena las variantes por puntaje. La revisión le pide dos cosas: que la plataforma alrededor del modelo sea lo bastante
+    confiable para que sus números signifiquen lo que dicen, y que esos números elijan las variantes que eligió la gente real.</p>
+  <h2>1.3 Preguntas de investigación</h2>
+  <table>
+    <tr><th>PI</th><th>Pregunta</th><th>Se responde en</th></tr>
+    <tr><td>PI1</td><td>¿Un modelo de lenguaje al que se pide actuar como la persona de un segmento elige la variante que prefirió la gente real con más frecuencia que el azar?</td><td>§10–§12</td></tr>
+    <tr><td>PI2</td><td>¿La persona aporta algo frente a un prompt simple que hace la misma pregunta sin ella?</td><td>§11, §12</td></tr>
+    <tr><td>PI3</td><td>¿Puede la plataforma alrededor del modelo (multiempresa, privacidad, colas, despliegue) ser lo bastante confiable para que sus mediciones merezcan confianza?</td><td>§6–§9</td></tr>
+    <tr><td>PI4</td><td>¿Cuál es el valor real del sistema en su etapa actual, y qué evidencia establecería más?</td><td>§3, §14–§16</td></tr>
+  </table>
+  <h2>1.4 Aportaciones</h2>
+  <ul>
+    <li>La arquitectura tal como estaba construida el 22 de diciembre de 2026, separada de lo que describía el plan original donde ambos difieren (§6–§8).</li>
+    <li>Un registro de los defectos que encontraron una auditoría en noviembre y una auditoría de despliegue en diciembre, y la regla que dejó cada uno (§9).</li>
+    <li>Una evaluación reproducible en 200 pruebas reales de titulares con tres modelos y cinco prompts, intervalos bootstrap pareados y huellas de
+      prompt (§10–§11), y una lectura exploratoria de la forma del puntaje, el ordenamiento y los clics capturados (§12).</li>
+    <li>Una reformulación de la promesa del producto y un plan de investigación por fases con reglas de decisión fijadas de antemano (§15).</li>
+  </ul>
+  <h2>1.5 Alcance y convenciones</h2>
+  <p>La revisión cubre el estado del repositorio al 22 de diciembre de 2026 (62 commits en la rama principal; el último es la fusión del pull
+    request #28). No prueba campañas reales, segmentos de clientes reales ni compras; el §14 dice qué queda abierto por ello. Los identificadores
+    de código, los nombres de las versiones de prompt (<code>persona</code>, <code>baseline</code>) y los nombres de métricas se mantienen en su
+    forma original. "Puntos" significa puntos porcentuales. Los intervalos son del 95&nbsp;% salvo que se indique otra cosa.</p>
+  <div class="box">
+    <h4>Conflicto de interés</h4>
+    <p>El autor es el propietario del producto. El arnés de evaluación, la mayor parte del endurecimiento y la documentación los produjo un agente
+      de programación con IA a petición del propietario, y el mismo agente escribió las versiones de prompt que después midió. Por eso la revisión
+      cita solo corridas registradas, informa los resultados negativos con la misma prominencia que los positivos y trata la automedición como
+      una amenaza a la validez (§14).</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>1 · Introducción</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s2">
+  <div class="eyebrow">02 · Contexto</div>
+  <h1>Probar es caro, y las <em>muestras de silicio</em> están en disputa</h1>
+  <h2>2.1 El costo de averiguarlo</h2>
+  <p>Los experimentos controlados en línea son el estándar para saber qué funciona [18], pero tienen un precio: tráfico suficiente para separar
+    las variantes, tiempo, y los clics o ventas que se pierden con las variantes que resultan peores. Cada método que un equipo puede usar en su
+    lugar cede parte de esa evidencia.</p>
+  <table>
+    <tr><th>Método</th><th>Fortaleza</th><th>Debilidad</th></tr>
+    <tr><td>Prueba A/B en vivo</td><td>Mide el comportamiento real</td><td>Necesita tráfico, presupuesto y semanas; la variante perdedora gasta dinero</td></tr>
+    <tr><td>Grupo focal</td><td>Explicaciones ricas</td><td>Lento y pequeño; la gente dice lo que cree que debe decir</td></tr>
+    <tr><td>Encuesta</td><td>Barata a escala</td><td>Mide la intención declarada, no el comportamiento</td></tr>
+    <tr><td>Intuición</td><td>Rápida y gratuita</td><td>Depende de quién decide</td></tr>
+  </table>
+  <h2>2.2 El historial de los encuestados sintéticos</h2>
+  <p>Argyle et al. [1] condicionaron GPT-3 con biografías demográficas y reprodujeron la distribución de respuestas de subgrupos estadounidenses
+    en encuestas políticas; llamaron al resultado una "muestra de silicio". Horton [2] replicó experimentos clásicos de economía conductual con
+    un <i>homo silicus</i> simulado. Brand, Israeli y Ngwe [3] encontraron que la disposición a pagar simulada por GPT se movía con el precio y
+    los atributos del producto de forma económicamente sensata. Aher et al. [4] replicaron varios estudios con sujetos humanos y también
+    encontraron distorsiones.</p>
+  <p>El historial crítico es igual de amplio. Santurkar et al. [5] mostraron que las opiniones que expresan los modelos se alinean mal con muchos
+    grupos demográficos, incluso cuando se le dice al modelo a qué grupo representar. Wang, Morgenstern y Dickerson [6] encontraron que pedirle a un
+    modelo que adopte una identidad tiende a representar mal al grupo y a aplanar su variedad interna. De ahí salen dos lecciones para un
+    producto: la plausibilidad agregada no es predicción, y los prompts de identidad pueden añadir estereotipo con la misma facilidad que señal.</p>
+  <h2>2.3 Las pruebas de titulares como referencia</h2>
+  <p>El Upworthy Research Archive [7] contiene 32,487 experimentos de titulares realizados en un sitio de noticias de Estados Unidos entre 2013 y
+    2015, con impresiones y clics por titular. Como se conocen los ganadores, se ha vuelto una referencia común para esta misma pregunta.</p>
+  <table>
+    <tr><th>Hallazgo</th><th>Fuente</th></tr>
+    <tr><td>Un prompt de lector genérico supera a un panel de diez personas en Upworthy (τ de Kendall 0.36 contra 0.08; top-1 49&nbsp;% contra 35&nbsp;%) en tres modelos Gemini</td><td>Maiorano, 2026 [9]</td></tr>
+    <tr><td>Los LLM con prompts son apenas mejores que el azar en 17,681 pruebas de Upworthy; un Llama-3-8B ajustado mejora un poco; un bandido informado por el LLM supera a ambos</td><td>Ye, Yoganarasimhan y Zheng, 2025 [8]</td></tr>
+    <tr><td>Un modelo reentrenado con resultados de pruebas anteriores elige el 52.8&nbsp;% de los ganadores claros, contra 25.6&nbsp;% del azar</td><td>Clark [10]</td></tr>
+    <tr><td>La brecha la determina la señal de entrenamiento, no el tamaño del modelo ni el prompt</td><td>Jung y An, 2026 [11]</td></tr>
+  </table>
+  <p>Varios de estos son preprints de 2026 sin revisión por pares; sus cifras se leen como indicativas. Su dirección es consistente: el prompt por sí
+    solo, con o sin persona, predice débilmente a los titulares ganadores, y lo que ayuda es una señal de entrenamiento basada en resultados
+    reales o usar la conjetura del modelo como punto de partida de una prueba en vivo.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>2 · Contexto</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s3">
+  <div class="eyebrow">03 · Valor de negocio</div>
+  <h1>Un primer filtro barato, <em>si es que filtra</em></h1>
+  <p class="lead">La plataforma está pensada para ir antes de una prueba en vivo, no para reemplazarla: redactar varias variantes, descartar las
+    débiles a bajo costo y enviar menos variantes, y más fuertes, a la prueba real.</p>
+  <div class="flow">
+    <div class="st"><b>Brief</b>audiencia y objetivo</div><div class="ar">→</div>
+    <div class="st"><b>Redactar variantes</b>texto, precio, promoción</div><div class="ar">→</div>
+    <div class="st g"><b>Sandbox</b>puntaje, sentimiento y reacción por variante</div><div class="ar">→</div>
+    <div class="st"><b>Prueba A/B en vivo</b>menos variantes, más fuertes</div><div class="ar">→</div>
+    <div class="st gr"><b>Escalar la ganadora</b></div>
+  </div>
+  <h2>3.1 Mecanismos de valor y estado de su evidencia</h2>
+  <table>
+    <tr><th>Mecanismo</th><th>Cómo crearía valor</th><th>Estado</th></tr>
+    <tr><td>Predicción</td><td>La variante con mayor puntaje es la que prefiere la gente real</td><td><span class="badge b-rej">Medido, no respaldado</span> persona ≤ prompt simple (§11)</td></tr>
+    <tr><td>Filtrado</td><td>Las variantes con menor puntaje son malas de forma confiable, así que descartarlas pierde poco</td><td><span class="badge b-pro">Sin medir</span> requiere métricas de orden (§12)</td></tr>
+    <tr><td>Explicación</td><td>La reacción en primera persona ayuda a un redactor a reescribir antes de la revisión</td><td><span class="badge b-pro">Sin medir</span> solo cualitativo</td></tr>
+    <tr><td>Descubrimiento más rápido</td><td>La conjetura del modelo inicia una prueba de bandido que lleva el tráfico antes a la ganadora</td><td><span class="badge b-sup">La literatura lo apoya</span> [8]; no construido</td></tr>
+    <tr><td>Gobierno</td><td>Un solo lugar, por organización, para audiencias, variantes, resultados y bitácora de auditoría</td><td><span class="badge b-acc">Construido</span> (§7)</td></tr>
+  </table>
+  <h2>3.2 Usuarios</h2>
+  <p>Los gerentes de campaña comparan variantes antes de comprometer presupuesto; los redactores leen por qué un mensaje podría no funcionar; los
+    analistas revisan el historial y comparan tipos de estímulo; los administradores mantienen separados los datos, miembros y claves de API de
+    cada organización. Cuatro roles (viewer, analyst, marketer, admin) corresponden a estos usos (§7).</p>
+  <h2>3.3 Costos</h2>
+  <table>
+    <tr><th>Concepto</th><th class="n">Medido o estimado</th></tr>
+    <tr><td>Una llamada a Claude Sonnet 4.6</td><td class="n">≈ 0.003 USD a precio de lista (prueba de humo: 0.43 USD por 129 llamadas)</td></tr>
+    <tr><td>Comparar cuatro variantes una vez</td><td class="n">≈ 0.01–0.02 USD</td></tr>
+    <tr><td>Evaluación completa de 200 pruebas en Claude</td><td class="n">≈ 8 USD estimados</td></tr>
+    <tr><td>Modelos locales (Ollama)</td><td class="n">Sin costo de API; de 1.2 s (Qwen 4B) a 6.4 s (Gemma 26B) por llamada en una GPU de 8 GB</td></tr>
+    <tr><td>Hospedaje (base de datos, cola, almacén vectorial, streaming, monitoreo)</td><td class="n">Aún sin costear</td></tr>
+  </table>
+  <p>El costo del modelo es despreciable frente a la inversión en medios. El costo que importa es una decisión equivocada tomada con un puntaje en el
+    que se confía; por eso el estado de la evidencia, y no el precio, decide el valor del producto.</p>
+  <h2>3.4 Cómo se demostraría el valor</h2>
+  <p>Con un piloto sobre campañas pasadas del propio cliente: elegir campañas con al menos dos variantes y un ganador conocido, fijar el objetivo en
+    lo que midió cada campaña, simular las variantes a ciegas y comparar la elección del sandbox con el azar y con la conjetura del propio equipo
+    escrita de antemano. Si supera claramente al equipo, usarlo como filtro antes de las pruebas en vivo; si empata con el equipo, usarlo solo
+    donde no haya un experto disponible; si no es mejor que el azar, no usarlo para decidir. Hasta que se haga un piloto así, no debe citarse
+    ninguna cifra de ahorro ni de precisión. La inferencia potenciada por predicción (§4.6) permite que una muestra real pequeña corrija muchas
+    simuladas con márgenes de error válidos.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>3 · Valor de negocio</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s4">
+  <div class="eyebrow">04 · Marco teórico</div>
+  <h1>Cómo se obtiene un puntaje decide <em>lo que puede ordenar</em></h1>
+  <h2>4.1 Condicionamiento por persona</h2>
+  <p>Un prompt de persona coloca la descripción de un miembro de la población en el prompt de sistema y pide al modelo responder como esa persona.
+    Se espera que el condicionamiento acerque la distribución de salida del modelo a la del grupo. El riesgo, documentado en §2.2, es que la
+    acerque en cambio al estereotipo que el modelo tiene del grupo. Por eso una persona puede ayudar, perjudicar o no hacer nada, y solo la
+    comparación contra el mismo prompt sin la persona puede decir cuál de las tres.</p>
+  <h2>4.2 Juicio individual frente a juicio por pares</h2>
+  <p>La plataforma puntúa cada variante por separado (juicio individual) y ordena por puntaje. La investigación sobre ordenamiento con modelos de
+    lenguaje encuentra que juzgar dos elementos a la vez ordena notablemente mejor que puntuar cada uno aislado [13], a costa de más llamadas y
+    de un sesgo de posición conocido, que se maneja preguntando en ambos órdenes. Los juicios por pares se combinan en una fuerza por elemento
+    con el modelo de Bradley–Terry [21], donde P(<i>i</i> gana a <i>j</i>) = <i>s<sub>i</sub></i> / (<i>s<sub>i</sub></i> + <i>s<sub>j</sub></i>),
+    lo que produce un orden completo sin empates.</p>
+  <h2>4.3 Los números verbalizados son gruesos</h2>
+  <p>Cuando se les pide un número, los modelos prefieren unos pocos valores redondos. Maier et al. [12] encontraron que las calificaciones numéricas
+    directas eran estrechas y sesgadas, y propusieron la calificación por similitud semántica: el modelo escribe una reacción libre, que se
+    convierte en un vector y se compara con frases ancla para obtener una distribución sobre una escala Likert; en 57 encuestas de intención de
+    compra alcanzó el 90&nbsp;% de la confiabilidad test–retest humana. Los puntajes gruesos importan para ordenar porque los empates en el primer
+    lugar hacen imposible elegir.</p>
+  <h2>4.4 Una respuesta es una muestra</h2>
+  <p>A temperatura 0.7, la respuesta de un modelo es una extracción de una distribución. Promediar varias extracciones, o varios modelos, reduce la
+    varianza y da una banda de incertidumbre; un conjunto de doce modelos igualó a una multitud de 925 pronosticadores humanos [14]. Un caché en
+    disco indexado por el prompt, como el que tiene esta plataforma, hace que una llamada repetida devuelva la misma extracción: ahorra dinero,
+    pero repetir una corrida no produce una muestra nueva.</p>
+  <h2>4.5 Estadística para unos cientos de pruebas</h2>
+  <ul>
+    <li><b>Crédito top-1 con empates.</b> Un prompt gana 1 cuando su puntaje más alto corresponde al ganador real, repartido 1/<i>k</i> entre <i>k</i>
+      empatados en el primer lugar; el azar gana el promedio de 1/<i>n</i> sobre pruebas con <i>n</i> titulares.</li>
+    <li><b>Bootstrap pareado.</b> Los intervalos salen de remuestrear pruebas completas 2,000 veces [19]; las diferencias entre prompts se parean por
+      prueba, lo que elimina la varianza entre pruebas.</li>
+    <li><b>Potencia.</b> Con una desviación estándar de las diferencias pareadas por prueba cercana a 0.29, detectar una diferencia de 3 puntos con
+      80&nbsp;% de potencia requiere cerca de (2.8 × 0.29 / 0.03)² ≈ 730 pruebas.</li>
+    <li><b>Comparaciones múltiples.</b> Muchas diferencias por corrida inflan los falsos positivos; el procedimiento de Holm [20] o una sola
+      comparación principal nombrada de antemano lo controlan.</li>
+  </ul>
+  <h2>4.6 Del puntaje a la decisión</h2>
+  <p>Un puntaje solo se vuelve probabilidad tras calibrarlo contra resultados observados (isotónica o logística). Dos marcos de decisión aprovechan
+    bien un predictor débil. Un bandido multibrazo con la conjetura del modelo como prior lleva el tráfico en vivo antes hacia la mejor variante;
+    Ye et al. [8] informan entre 4 y 9&nbsp;% más clics que el ordenamiento puro del modelo o que una prueba con reparto parejo. La inferencia potenciada
+    por predicción [15] trata al modelo como un predictor sesgado y lo corrige con un conjunto pequeño de resultados reales, manteniendo válidos
+    los intervalos de confianza; en un contexto de encuestas bastaron unas 100 respuestas humanas [16], mientras que mezclar sin más datos
+    sintéticos y reales produce sesgo [22].</p>
+  <div class="foot"><b>O<i>PB</i></b><span>4 · Marco teórico</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s5">
+  <div class="eyebrow">05 · Metodología</div>
+  <h1>Construir, auditar, medir <em>y registrar cada paso</em></h1>
+  <h2>5.1 Enfoque</h2>
+  <p>El proyecto sigue la ciencia del diseño [17]: se construye un artefacto para atender un problema práctico y se evalúa contra él, y cada
+    evaluación alimenta el siguiente diseño. Aquí el artefacto es tanto la plataforma como el arnés de evaluación que la juzga.</p>
+  <h2>5.2 Proceso y cronología</h2>
+  <table>
+    <tr><th>Periodo</th><th>Trabajo</th><th class="n">Commits</th></tr>
+    <tr><td>5–30 may 2026</td><td>Primera construcción: API, worker, ingesta, DAGs, dashboard, infraestructura</td><td class="n">13</td></tr>
+    <tr><td>16–20 nov 2026</td><td>Auditoría de código y endurecimiento; CI con pruebas de integración; correcciones de multiempresa y seguridad</td><td class="n">22</td></tr>
+    <tr><td>26–27 nov 2026</td><td>Arnés de Upworthy y corridas en Qwen, Gemma y Claude; campos <code>goal</code> y <code>medium</code> del estímulo</td><td class="n">8</td></tr>
+    <tr><td>1–11 dic 2026</td><td>Conjunto de documentación, hoja de ruta de investigación, política de dependencias</td><td class="n">10</td></tr>
+    <tr><td>22 dic 2026</td><td>Auditoría de despliegue: imagen, alertas, dependencias vulnerables, guías de uso y operación</td><td class="n">9</td></tr>
+  </table>
+  <h2>5.3 Protocolo de medición</h2>
+  <ul>
+    <li><b>Un cambio por comparación.</b> La primera comparación mezclaba persona y redacción del resultado; se separó para que cada versión de
+      prompt difiera de su vecina en un solo aspecto (§10).</li>
+    <li><b>Huellas de prompt.</b> Cada corrida registra un hash de cada prompt de sistema; un hash distinto es una versión distinta, se llame como se llame.</li>
+    <li><b>Muestra fija.</b> Las pruebas se extraen con semilla 42; las corridas posteriores añaden una versión y reutilizan las respuestas en caché
+      de las demás, así que las versiones se comparan sobre pruebas y extracciones idénticas.</li>
+    <li><b>Nada se descarta en silencio.</b> Fallas, caídas y reintentos se escriben en cada archivo de resultados; las corridas se guardan por
+      separado y nunca se sobrescriben.</li>
+    <li><b>Primero el tamaño de muestra.</b> Una ventaja provisional de 5 puntos a las 57 pruebas se volvió un déficit de 7 a las 200 (§11.3); las
+      conclusiones se sacan solo con el tamaño planeado.</li>
+    <li><b>Corridas pagadas con tope.</b> Las corridas en Claude requieren aprobación explícita y se detienen antes de cualquier prueba que pueda
+      exceder el tope <code>--max-usd</code>.</li>
+  </ul>
+  <h2>5.4 Tamaño del artefacto</h2>
+  <div class="stats">
+    <div class="stat"><div class="v">8,451</div><div class="l">Líneas de Python (app)</div></div>
+    <div class="stat"><div class="v">5,903</div><div class="l">Líneas de TypeScript</div></div>
+    <div class="stat"><div class="v">177</div><div class="l">Pruebas unitarias</div></div>
+    <div class="stat"><div class="v">10</div><div class="l">Regresiones de integración</div></div>
+  </div>
+  <table>
+    <tr><th>Área</th><th class="n">Líneas de Python</th><th>Contenido</th></tr>
+    <tr><td><code>api/</code></td><td class="n">3,794</td><td>Rutas, autenticación, multiempresa, worker, métricas, ejecutor de migraciones</td></tr>
+    <tr><td><code>ml/</code></td><td class="n">1,859</td><td>Prompt de persona, cliente del modelo, puntaje, variables, embeddings</td></tr>
+    <tr><td><code>ingestion/</code></td><td class="n">1,153</td><td>Productores y consumidor de Kafka, anonimizador, esquemas Avro</td></tr>
+    <tr><td><code>orchestration/</code></td><td class="n">1,052</td><td>Cinco DAGs de Airflow y un sensor de rezago</td></tr>
+    <tr><td><code>scripts/</code></td><td class="n">593</td><td>Arnés de evaluación de Upworthy y ejecutores de datos de prueba</td></tr>
+    <tr><td><code>tests/</code></td><td class="n">2,780</td><td>Unitarias, de integración, de carga</td></tr>
+  </table>
+  <p class="small muted">El esquema son cuatro migraciones en SQL plano. El pipeline de CI corre lint, verificación estricta de tipos, pruebas
+    unitarias, análisis de esquemas Avro, pruebas de integración contra PostgreSQL y Redis, y la compilación del dashboard; CodeQL analiza ambos lenguajes.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>5 · Metodología</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s6">
+  <div class="eyebrow">06 · Arquitectura</div>
+  <h1>Dos caminos hacia el modelo, <em>y solo uno usa comportamiento</em></h1>
+  <p class="lead">Los usuarios llegan al modelo por un camino interactivo (dashboard, API, cola, worker). Airflow llega por un camino batch que puede
+    incluir agregados de comportamiento. La diferencia importa para cualquier afirmación sobre personas "basadas en comportamiento".</p>
+  <h2>6.1 Componentes</h2>
+  <table>
+    <tr><th>Componente</th><th>Ruta</th><th>Responsabilidad</th></tr>
+    <tr><td>Dashboard</td><td><code>dashboard/</code></td><td>Constructor de segmentos, lanzador de campañas, progreso en vivo, resultados, analítica, administración</td></tr>
+    <tr><td>API</td><td><code>api/</code></td><td>Autenticación, multiempresa, CRUD, envío de trabajos, flujo de progreso, métricas</td></tr>
+    <tr><td>Worker</td><td><code>api/workers/</code></td><td>Inferencia con persona y escritura del resultado (ARQ sobre Redis)</td></tr>
+    <tr><td>Ingesta</td><td><code>ingestion/</code></td><td>Productores y consumidor de Kafka, anonimización, tópico de mensajes fallidos</td></tr>
+    <tr><td>ML</td><td><code>ml/</code></td><td>Variables, embeddings (Qdrant), prompt de persona, puntaje</td></tr>
+    <tr><td>Orquestación</td><td><code>orchestration/</code></td><td>DAGs de Airflow 3</td></tr>
+    <tr><td>Infraestructura</td><td><code>infra/</code></td><td>Dockerfiles, Kubernetes, Terraform, Prometheus y Grafana</td></tr>
+  </table>
+  <h2>6.2 El camino interactivo</h2>
+  <div class="flow">
+    <div class="st"><b>POST /simulate/run</b>autenticación, límite de tasa, el segmento es de la organización</div><div class="ar">→</div>
+    <div class="st"><b>Insertar corrida</b>estado pending, COMMIT</div><div class="ar">→</div>
+    <div class="st"><b>Encolar</b>id del trabajo = id de la corrida; 202</div><div class="ar">→</div>
+    <div class="st g"><b>Worker</b>prompt de persona + estímulo al modelo</div><div class="ar">→</div>
+    <div class="st gr"><b>Escribir puntajes</b>completed o failed</div><div class="ar">→</div>
+    <div class="st"><b>WebSocket</b>progreso y luego estado final</div>
+  </div>
+  <ul>
+    <li>La fila se confirma <b>antes</b> de encolar el trabajo; si no, un worker rápido puede actualizar una fila que aún no es visible.</li>
+    <li>Si la cola no está disponible, la corrida se marca <code>failed</code> (<code>QUEUE_UNAVAILABLE</code>) y la API responde 503, sin dejar filas huérfanas.</li>
+    <li>La llamada bloqueante al modelo corre en un hilo; a lo sumo cinco trabajos a la vez, cada uno con un límite de 120 segundos (<code>WORKER_TIMEOUT</code>).</li>
+    <li>El WebSocket consulta el estado una vez por segundo con una sesión de vida corta y se cierra al completarse o fallar.</li>
+  </ul>
+  <h2>6.3 El camino batch</h2>
+  <table>
+    <tr><th>DAG</th><th>Programación</th><th>Qué hace</th></tr>
+    <tr><td><code>extract_segment_data</code></td><td>Manual</td><td>Ingeniería de variables y luego un embedding guardado en Qdrant</td></tr>
+    <tr><td><code>run_simulation_pipeline</code></td><td>Manual</td><td>Espera el rezago de Kafka, calcula variables y corre la inferencia <b>con</b> agregados de comportamiento</td></tr>
+    <tr><td><code>variant_competition</code></td><td>Manual</td><td>Corre varias variantes contra un segmento y las ordena</td></tr>
+    <tr><td><code>drift_check</code></td><td>Diario, 03:00 UTC</td><td>Marca segmentos no reentrenados en 7 días (una revisión de antigüedad, no de deriva estadística)</td></tr>
+  </table>
+  <h2>6.4 Diseño frente a construcción</h2>
+  <div class="box gold">
+    <h4>Dónde la construcción se aparta del plan</h4>
+    <ul>
+      <li>Las simulaciones iniciadas desde el dashboard o la API usan solo la <i>definición</i> del segmento; los agregados de comportamiento llegan al prompt solo en <code>run_simulation_pipeline</code>.</li>
+      <li>Los embeddings de Qdrant se escriben pero nunca se leen durante la inferencia.</li>
+      <li><code>POST /simulate/run/sync</code> hace el mismo trabajo dentro de la petición y no tiene límite de tasa.</li>
+    </ul>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>6 · Arquitectura</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s7">
+  <div class="eyebrow">07 · El perímetro</div>
+  <h1>Aislamiento en el código, privacidad <em>antes de guardar</em></h1>
+  <h2>7.1 Autenticación y roles</h2>
+  <p>Las peticiones llevan un JWT bearer (HS256, secreto compartido) o un <code>X-API-Key</code>. Las claves de API son valores aleatorios de 256
+    bits, se muestran una sola vez y se guardan solo como hash SHA-256; un hash rápido es adecuado para claves aleatorias, a diferencia de las
+    contraseñas, y la razón queda registrada porque el análisis estático lo marca. Con <code>AUTH_REQUIRED=false</code>, el valor local por
+    defecto, cada petición corre como un invitado administrador.</p>
+  <table>
+    <tr><th>Rol</th><th>Puede</th></tr>
+    <tr><td><code>viewer</code></td><td>Leer segmentos, campañas y resultados de simulación</td></tr>
+    <tr><td><code>analyst</code></td><td>Lo de viewer, más leer la bitácora de auditoría</td></tr>
+    <tr><td><code>marketer</code></td><td>Lo de analyst, más escribir segmentos y campañas, correr simulaciones y listar claves de API</td></tr>
+    <tr><td><code>admin</code></td><td>Todo, incluidos miembros, crear y revocar claves de API, y borrar los datos de la organización</td></tr>
+  </table>
+  <h2>7.2 Multiempresa</h2>
+  <p>La migración 004 añade <code>org_id</code> a cada tabla de inquilino, y cada consulta filtra por la organización del token. Las claves de caché
+    también llevan la organización, después de que la auditoría encontró que las corridas en caché podían cruzar entre inquilinos (§9). El
+    aislamiento se aplica en el código de la aplicación, no con la seguridad a nivel de fila de PostgreSQL, así que un solo filtro olvidado
+    filtraría datos; una prueba de regresión entre inquilinos protege las rutas principales.</p>
+  <h2>7.3 Privacidad en la ingesta</h2>
+  <div class="flow">
+    <div class="st"><b>Productores</b>vista de página, compra, sesión; validados con Avro</div><div class="ar">→</div>
+    <div class="st r"><b>Anonimizar primero</b>ids y correos → HMAC-SHA256; IPv4 recortada a 3 octetos; IPv6 descartada</div><div class="ar">→</div>
+    <div class="st"><b>Insertar</b><code>behavioral_events</code>, único por id de evento</div><div class="ar">→</div>
+    <div class="st"><b>Contadores en Redis</b>solo para filas realmente insertadas</div>
+  </div>
+  <p>Los mensajes mal formados van a un tópico de mensajes fallidos en lugar de detener al consumidor. Los nombres de segmento y los textos de
+    estímulo que escriben los usuarios llegan al modelo tal cual y no se anonimizan; la documentación pide no poner datos personales en ellos.</p>
+  <h2>7.4 Protecciones de producción y auditoría</h2>
+  <p>Con <code>ENV=production</code>, el arranque falla si el secreto JWT es un valor por defecto conocido o tiene menos de 32 caracteres, la ingesta
+    falla si <code>PII_SALT</code> es la sal de desarrollo, el endpoint de tokens de desarrollo se desactiva y los endpoints de carga y borrado de
+    datos de ejemplo se niegan. Cada escritura autenticada se registra en <code>audit_events</code> con su código de estado; si falla la escritura de
+    auditoría, se registra en el log y la petición no falla.</p>
+  <h2>7.5 Límites conocidos</h2>
+  <table>
+    <tr><th>Límite</th><th>Consecuencia</th></tr>
+    <tr><td>Sin seguridad a nivel de fila</td><td>El aislamiento depende de que cada consulta recuerde su filtro</td></tr>
+    <tr><td>Solo HS256</td><td>No se pueden verificar tokens de un proveedor de identidad externo (RS256 vía JWKS); no hay SSO</td></tr>
+    <tr><td>El limitador de tasa falla abierto</td><td>Si Redis cae, las simulaciones se permiten en lugar de bloquearse</td></tr>
+    <tr><td>Endpoint síncrono sin límite</td><td>Quien lo llame puede elevar el costo del modelo sin el límite por organización</td></tr>
+    <tr><td>Staging corre sin autenticación</td><td>Está documentado; cambiarlo es decisión del propietario</td></tr>
+  </table>
+  <div class="foot"><b>O<i>PB</i></b><span>7 · El perímetro</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s8">
+  <div class="eyebrow">08 · Inferencia con persona</div>
+  <h1>De la definición de un segmento <em>a un solo número</em></h1>
+  <h2>8.1 El prompt</h2>
+  <p><code>ml/synthetic_data/persona_context_builder.py</code> construye el prompt de sistema con la demografía del segmento (rango de edad, ubicación,
+    ventana de datos), sus agregados de comportamiento cuando existen (frecuencia de compra, tamaño de canasta, profundidad de sesión, tasa de
+    conversión, diversidad de categorías, recencia), sus intereses por categoría e instrucciones de respuesta: un formato JSON y una escala de
+    calibración. El prompt es idéntico para cada estímulo con el mismo segmento y objetivo, lo que permite aprovechar el caché de prompts del proveedor.</p>
+  <h2>8.2 Objetivo y medio</h2>
+  <p>Cada estímulo declara un <b>objetivo</b> (<code>goal</code>): <code>purchase</code> (por defecto), <code>click</code> o <code>signup</code>. El objetivo
+    define cómo se redacta la escala ("extremadamente probable que compre de inmediato", "extremadamente probable que haga clic de inmediato").
+    El prompt por defecto es idéntico byte por byte al que existía antes de los objetivos, así que los resultados anteriores siguen siendo
+    comparables. Un estímulo también puede declarar su <b>medio</b> (<code>medium</code>), como "titular de noticia" o "asunto de correo":
+    opcional, de una línea y de 60 caracteres como máximo, añade una oración. Ambos campos se añadieron a raíz de la evaluación (§11).</p>
+  <h2>8.3 Llamada al modelo y validación</h2>
+  <ul>
+    <li>Modelo por defecto <code>claude-sonnet-4-6</code>, temperatura 0.7; tres reintentos con espera exponencial ante errores de conexión, límite de tasa y servidor.</li>
+    <li>Las respuestas se guardan en caché en disco, indexadas por modelo, prompts, temperatura y límite de tokens.</li>
+    <li>Se quitan los bloques de Markdown, se exigen tres claves, la probabilidad se acota a [0, 1] y un sentimiento desconocido pasa a neutral; un JSON inválido hace fallar la corrida.</li>
+    <li>El SDK de Anthropic está limitado a versiones menores que 1.0, porque la 1.0 elimina el argumento <code>temperature</code> que envía el cliente.</li>
+  </ul>
+  <h2>8.4 El puntaje de conversión</h2>
+  <p>El puntaje es la probabilidad que da el propio modelo más un ajuste fijo, +0.05 con sentimiento positivo y −0.08 con negativo, acotado a [0, 1].
+    Es una heurística, ni entrenada ni calibrada. Tiene un efecto visible: la respuesta baja favorita del modelo, 0.30 con sentimiento negativo,
+    se convierte en 0.22, y 0.22 es el puntaje de persona más frecuente en las corridas de Qwen (§12).</p>
+  <div class="cols">
+    <div class="box">
+      <h4>Qué contiene una respuesta</h4>
+      <p><code>verbatim_response</code>: una reacción breve en primera persona.<br><code>sentiment</code>: positivo, neutral o negativo.<br>
+        <code>likelihood_to_convert</code>: de 0 a 1.</p>
+    </div>
+    <div class="box red">
+      <h4>Qué no es el puntaje</h4>
+      <p>No es una probabilidad: no se ha calibrado contra resultados. No es un promedio muestral: una sola respuesta representa a todo un
+        segmento, sin intervalo por variante.</p>
+    </div>
+  </div>
+  <h2>8.5 Embeddings y antigüedad</h2>
+  <p>El DAG de extracción describe en texto los agregados de un segmento, lo codifica con <code>all-MiniLM-L6-v2</code> (384 dimensiones) y lo
+    guarda en Qdrant. Hoy la inferencia no lee esos vectores. El detector de deriva marca los segmentos no reentrenados en siete días; es una
+    revisión de antigüedad, no una prueba de cambio de distribución. Ambos son bloques honestos para trabajo futuro (la calificación por
+    similitud semántica del §15 reutiliza el mismo codificador), pero ninguno afecta hoy a un puntaje.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>8 · Inferencia con persona</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page tight" id="s9">
+  <div class="eyebrow">09 · Endurecimiento</div>
+  <h1>Lo que encontraron dos auditorías, <em>y la regla que dejó cada hallazgo</em></h1>
+  <p class="lead">Antes de poder confiar en los números de una plataforma, sus corridas deben terminar, sus inquilinos deben quedar separados y su
+    despliegue debe funcionar. Una auditoría en noviembre y otra en diciembre encontraron que nada de eso estaba garantizado.</p>
+  <h2>9.1 Backend y datos (noviembre)</h2>
+  <table>
+    <tr><th>Qué pasó</th><th>Causa</th><th>Regla</th></tr>
+    <tr><td>Los eventos de auditoría nunca se guardaban</td><td>El middleware abría su propia sesión y nunca hacía commit</td><td>La sesión que abres, la confirmas</td></tr>
+    <tr><td>Un worker rápido podía actualizar cero filas</td><td>El trabajo se encolaba antes del commit de la petición</td><td>Primero commit, luego publicar</td></tr>
+    <tr><td>Una caída de la cola dejaba corridas en pending para siempre</td><td>Nada las marcaba como fallidas</td><td>Toda salida fija un estado final</td></tr>
+    <tr><td>Un trabajo vencido quedaba en running</td><td>La cancelación no es una <code>Exception</code></td><td>Manejar la cancelación explícitamente</td></tr>
+    <tr><td>Los endpoints asíncronos se trababan bajo carga</td><td>Llamadas bloqueantes en el event loop</td><td>Mover el trabajo bloqueante a hilos</td></tr>
+    <tr><td>La métrica de profundidad de cola no tenía sentido</td><td><code>inc()</code> y <code>dec()</code> corrían en procesos distintos</td><td>Leer el estado compartido al recolectar</td></tr>
+    <tr><td>La cardinalidad de métricas crecía sin límite</td><td>Rutas crudas con UUID como etiquetas</td><td>Etiquetar con plantillas de ruta</td></tr>
+    <tr><td>Las corridas en caché podían cruzar inquilinos</td><td>Las claves de caché no tenían organización</td><td>Toda clave lleva el inquilino</td></tr>
+    <tr><td>Eventos duplicados inflaban perfiles</td><td>Los contadores subían aunque la inserción se omitiera</td><td>Contar solo filas insertadas</td></tr>
+    <tr><td>Producción podía arrancar con secreto o sal por defecto</td><td>Solo se registraba una advertencia</td><td>Fallar rápido ante valores inseguros</td></tr>
+    <tr><td>Las pruebas de integración de CI corrían sobre una base vacía</td><td>No había paso de migración</td><td>CI construye el esquema que prueba</td></tr>
+  </table>
+  <h2>9.2 Despliegue (diciembre)</h2>
+  <table>
+    <tr><th>Hallazgo</th><th>Efecto</th><th>Corrección</th></tr>
+    <tr><td>Un bot de dependencias pasó la imagen de la API a Python 3.15</td><td>56 paquetes compilados del lock no tienen wheels para 3.15; el despliegue falló</td><td>De vuelta a 3.11, como CI; el bot ya no propone saltos menores ni mayores de Python</td></tr>
+    <tr><td>La imagen omitía <code>ml/</code> e <code>ingestion/</code></td><td>La API y el worker no podían importar</td><td>Copiar ambos</td></tr>
+    <tr><td><code>uv run</code> sobre un sistema de archivos raíz de solo lectura</td><td>El pod no arrancaba: uv escribe su caché al iniciar</td><td>Virtualenv en el PATH; comandos directos</td></tr>
+    <tr><td>El despliegue llamaba a un comando de migración inexistente</td><td>Las migraciones nunca corrían</td><td>Añadir <code>python -m api.migrate</code>, probado dos veces en una base real</td></tr>
+    <tr><td>El rollback corría si fallaba cualquier trabajo previo</td><td>Producción se revertía por fallas ajenas</td><td>Solo cuando falla el propio despliegue de producción</td></tr>
+    <tr><td>Las alertas consultaban métricas que la API no exporta</td><td>Ninguna alerta de producción podía dispararse</td><td>Usar los nombres <code>spb_</code> exportados; una prueba falla si divergen</td></tr>
+    <tr><td>31 paquetes de Python del lock con vulnerabilidades conocidas</td><td>Exposición en librerías de JWT, HTTP y criptografía</td><td>Lock actualizado; quedan 0</td></tr>
+    <tr><td>SQLAlchemy 2.1 ya no instala greenlet</td><td>La imagen actualizada fallaba al importar; las corridas locales lo ocultaban</td><td>Exigir el extra <code>asyncio</code></td></tr>
+  </table>
+  <div class="box gold">
+    <h4>Lo que CI no podía ver</h4>
+    <p>Todos los defectos de diciembre pasaban CI. Las pruebas unitarias y de integración corren desde un entorno de desarrollo, no desde la imagen
+      sobre un sistema de archivos de solo lectura, y nada comparaba las consultas de las alertas con las métricas exportadas. Por eso la imagen se
+      construyó y se corrió de punta a punta contra contenedores desechables de PostgreSQL y Redis, y ahora una prueba ata los archivos de alertas
+      al módulo de métricas. Los manifiestos de Kubernetes aún no se han aplicado a un clúster; el primer despliegue tras la fusión es su prueba real.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>9 · Endurecimiento</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s10">
+  <div class="eyebrow">10 · Diseño de la evaluación</div>
+  <h1>Pruebas reales, ganadores conocidos, <em>un cambio a la vez</em></h1>
+  <h2>10.1 Datos e inclusión</h2>
+  <p>El conjunto exploratorio del Upworthy Research Archive [7] (CC BY 4.0). Una prueba se usa cuando compara solo titulares (misma imagen y
+    extracto), cada titular tiene al menos 1,000 impresiones, el mejor titular supera al segundo en una prueba bilateral con <i>p</i> &lt; 0.05,
+    y no se realizó entre el 25 de junio de 2013 y el 10 de enero de 2014, cuando la aleatorización no era confiable según la corrección de 2024
+    del archivo. Califican 282 pruebas; se extraen 200 con semilla 42.</p>
+  <table>
+    <tr><th>Titulares por prueba</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th><th class="n">6</th><th class="n">7</th><th class="n">8</th><th class="n">Total</th></tr>
+    <tr><td>Pruebas</td><td class="n">40</td><td class="n">15</td><td class="n">91</td><td class="n">18</td><td class="n">29</td><td class="n">6</td><td class="n">1</td><td class="n">200</td></tr>
+  </table>
+  <p class="cap">803 titulares en total. Una elección al azar acierta al ganador en el 28.6&nbsp;% de estas pruebas en promedio.</p>
+  <h2>10.2 Tarea</h2>
+  <p>Cada titular de una prueba se puntúa como estímulo, con el extracto como cuerpo y "Read more" como llamada a la acción. Todas las versiones con
+    persona usan un solo segmento, "US news readers", país Estados Unidos. Una versión recibe crédito cuando su puntaje más alto corresponde al
+    ganador real; los empates comparten el crédito. Cada estímulo se puntúa una vez a temperatura 0.7, y todas las versiones pasan por el mismo
+    cálculo de puntaje (§8.4).</p>
+  <h2>10.3 Versiones de prompt</h2>
+  <table>
+    <tr><th>Versión</th><th>Prompt de sistema</th><th>Difiere de</th><th>Huella</th></tr>
+    <tr><td><code>persona</code></td><td>El prompt de persona de la app, sin cambios (redacción de compra)</td><td>—</td><td class="mono">d22ace0e5f159640</td></tr>
+    <tr><td><code>persona_click</code></td><td>El mismo, con el resultado redactado a mano como hacer clic en una noticia</td><td><code>persona</code>: redacción</td><td class="mono">abb2710b85a72f4f</td></tr>
+    <tr><td><code>goal_click</code></td><td>El prompt que la app construye ahora con <code>goal="click"</code></td><td><code>persona_click</code>: redacción genérica</td><td class="mono">227cf77dc2b956ce</td></tr>
+    <tr><td><code>medium_click</code></td><td>El mismo, con <code>medium="news headline"</code></td><td><code>goal_click</code>: una oración</td><td class="mono">fc38ef909e494a0d</td></tr>
+    <tr><td><code>baseline</code></td><td>Prompt corto sin persona que pregunta qué tan probable es que un lector haga clic</td><td><code>persona_click</code>: sin persona</td><td class="mono">d7fdcdefb06dd6b8</td></tr>
+  </table>
+  <h2>10.4 Modelos</h2>
+  <table>
+    <tr><th>Modelo</th><th>Ejecución</th><th class="n">Pruebas</th><th>Notas</th></tr>
+    <tr><td>Qwen 3 4B Instruct (Q4_K_M)</td><td>Ollama, local</td><td class="n">200</td><td>Salida restringida a JSON, razonamiento apagado; ≈ 1.2 s por llamada</td></tr>
+    <tr><td>Gemma 4 26B (A4B, QAT)</td><td>Ollama, local</td><td class="n">200</td><td>Mismos ajustes; ≈ 6.4 s por llamada; 3 caídas de GPU, cada una reintentada</td></tr>
+    <tr><td>Claude Sonnet 4.6</td><td>API de Anthropic</td><td class="n">10</td><td>El modelo que usa la app; prueba de humo, 0.43 USD, tope de 1 USD</td></tr>
+  </table>
+  <h2>10.5 Estadística</h2>
+  <p>Intervalos del 95&nbsp;% a partir de 2,000 remuestreos bootstrap de pruebas; diferencias pareadas por prueba (§4.5). El arnés informa once
+    diferencias por corrida sin corrección por multiplicidad, así que las diferencias individuales cercanas al umbral de significancia se leen
+    con cautela (§14).</p>
+  <div class="foot"><b>O<i>PB</i></b><span>10 · Diseño de la evaluación</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s11">
+  <div class="eyebrow">11 · Resultados</div>
+  <h1>Gana el prompt simple; <em>la persona queda detrás</em></h1>
+  <h2>11.1 Qwen 3 4B, 200 pruebas</h2>
+  <p class="small muted">Corridas 20261126-3arm, -qwen-4arm y -qwen-5arm; 0 fallas; las corridas posteriores reutilizaron respuestas en caché, así que las versiones comparten extracciones.</p>
+  <div class="bar"><span class="lab">Elección al azar</span><div class="track"><div class="fill" style="width:57.2%;background:#9CA3AF">28.6&nbsp;%</div></div></div>
+  <div class="bar"><span class="lab"><code>persona</code> (redacción de compra)</span><div class="track"><div class="fill" style="width:55.6%;background:var(--primary-60)">27.8&nbsp;%</div></div></div>
+  <div class="bar"><span class="lab"><code>goal_click</code> (app, genérica)</span><div class="track"><div class="fill" style="width:60.6%;background:var(--primary-60)">30.3&nbsp;%</div></div></div>
+  <div class="bar"><span class="lab"><code>medium_click</code> (+ titular de noticia)</span><div class="track"><div class="fill" style="width:65.2%;background:var(--primary-60)">32.6&nbsp;%</div></div></div>
+  <div class="bar"><span class="lab"><code>persona_click</code> (redactada a mano)</span><div class="track"><div class="fill" style="width:72%;background:var(--primary)">36.0&nbsp;%</div></div></div>
+  <div class="bar"><span class="lab"><code>baseline</code> (sin persona)</span><div class="track"><div class="fill" style="width:79.8%;background:var(--gold)">39.9&nbsp;%</div></div></div>
+  <div class="cols" style="margin-top:6px">
+    <table>
+      <tr><th>Versión</th><th class="n">Ganador</th><th class="n">Intervalo 95&nbsp;%</th><th class="n">Empates</th></tr>
+      <tr><td><code>persona</code></td><td class="n">27.8&nbsp;%</td><td class="n">22.8–32.8</td><td class="n">85</td></tr>
+      <tr><td><code>persona_click</code></td><td class="n">36.0&nbsp;%</td><td class="n">30.4–41.7</td><td class="n">83</td></tr>
+      <tr><td><code>goal_click</code></td><td class="n">30.3&nbsp;%</td><td class="n">24.7–35.7</td><td class="n">72</td></tr>
+      <tr><td><code>medium_click</code></td><td class="n">32.6&nbsp;%</td><td class="n">27.2–38.4</td><td class="n">59</td></tr>
+      <tr><td><code>baseline</code></td><td class="n">39.9&nbsp;%</td><td class="n">34.1–45.4</td><td class="n">92</td></tr>
+    </table>
+    <table>
+      <tr><th>Diferencia pareada</th><th class="n">Puntos</th><th class="n">Intervalo 95&nbsp;%</th></tr>
+      <tr><td>persona_click − persona</td><td class="n">+8.3</td><td class="n">+3.2 a +13.5</td></tr>
+      <tr><td>persona − baseline</td><td class="n">−12.1</td><td class="n">−17.6 a −6.8</td></tr>
+      <tr><td>persona_click − baseline</td><td class="n">−3.8</td><td class="n">−8.5 a +0.5</td></tr>
+      <tr><td>goal_click − persona_click</td><td class="n">−5.7</td><td class="n">−10.4 a −1.3</td></tr>
+      <tr><td>goal_click − persona</td><td class="n">+2.5</td><td class="n">−1.0 a +6.2</td></tr>
+      <tr><td>medium_click − goal_click</td><td class="n">+2.3</td><td class="n">−1.5 a +6.4</td></tr>
+      <tr><td>medium_click − baseline</td><td class="n">−7.3</td><td class="n">−12.0 a −2.5</td></tr>
+    </table>
+  </div>
+  <p><b>Lectura.</b> La redacción de compra sobre datos de clic rinde como el azar. Preguntar por el resultado que de verdad se mide añade 8.3
+    puntos, la única ganancia claramente significativa. La redacción genérica de clic de la app recupera solo 2.5 de ellos; la redacción a mano
+    además llamaba al estímulo titular de noticia y a la persona lector, y se escribió conociendo los datos, así que parte de su ventaja puede ser
+    ajuste a la medida. Declarar el medio recupera otros 2.3 puntos y baja los empates en el primer lugar de 72 a 59, pero deja a la app 7.3
+    puntos por debajo del prompt simple.</p>
+  <h2>11.2 Gemma 4 26B, 200 pruebas</h2>
+  <table>
+    <tr><th>Versión</th><th class="n">Ganador</th><th class="n">Intervalo 95&nbsp;%</th><th class="n">Empates</th><th>Diferencia pareada</th><th class="n">Puntos (intervalo 95&nbsp;%)</th></tr>
+    <tr><td><code>persona</code></td><td class="n">24.3&nbsp;%</td><td class="n">19.7–29.4</td><td class="n">55</td><td>persona_click − persona</td><td class="n">+4.5 (−1.4 a +10.3)</td></tr>
+    <tr><td><code>persona_click</code></td><td class="n">28.7&nbsp;%</td><td class="n">23.3–34.8</td><td class="n">41</td><td>persona_click − baseline</td><td class="n">−7.0 (−13.5 a −0.1)</td></tr>
+    <tr><td><code>baseline</code></td><td class="n">35.7&nbsp;%</td><td class="n">30.0–41.9</td><td class="n">58</td><td>persona − baseline</td><td class="n">−11.4 (−18.0 a −4.3)</td></tr>
+  </table>
+  <p>Mismo orden, niveles más bajos: el modelo más grande (26B parámetros, unos 4B activos por token) rindió peor con todos los prompts y empató
+    menos sin ser más preciso.</p>
+  <h2>11.3 Claude Sonnet 4.6, 10 pruebas, y una ventaja provisional que desapareció</h2>
+  <p>En diez pruebas (azar 24.2&nbsp;%), <code>persona</code> obtuvo 30.0&nbsp;%, <code>persona_click</code> 35.0&nbsp;% y <code>baseline</code> 38.3&nbsp;%, con
+    intervalos de aproximadamente 0–67&nbsp;%: el mismo orden y muchos menos empates, pero no es evidencia. En Gemma, <code>persona_click</code>
+    aventajaba al prompt simple por 5 puntos tras 57 pruebas; a las 155 la ventaja había desaparecido, y a las 200 quedaba 7 puntos atrás. Los
+    números provisionales son ruido.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>11 · Resultados</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s12">
+  <div class="eyebrow">12 · Análisis exploratorio</div>
+  <h1>Forma del puntaje, ordenamiento y <em>clics realmente capturados</em></h1>
+  <p class="lead">El crédito top-1 usa un bit por prueba. Otras dos medidas usan todo el ordenamiento y se traducen en dinero. Se calcularon para
+    esta revisión a partir de las respuestas guardadas de las dos corridas de 200 pruebas, después de los resultados anteriores, y no llevan
+    intervalos: deben leerse como exploratorias.</p>
+  <h2>12.1 Definiciones</h2>
+  <ul>
+    <li><b>Precisión de ordenamiento por pares:</b> sobre cada par de titulares de una prueba con tasas de clic distintas, la proporción que la versión
+      ordenó correctamente, contando un empate como la mitad. Una moneda obtiene 50&nbsp;%. Es una transformación lineal de la τ de Kendall con empates.</li>
+    <li><b>Tasa de clic capturada:</b> la tasa de clic del titular elegido por la versión (promediada entre los empatados en el primer lugar) como
+      proporción de la del mejor titular, promediada entre pruebas. El azar captura 63.0&nbsp;% en esta muestra; un selector perfecto, 100&nbsp;%.</li>
+  </ul>
+  <h2>12.2 Resultados</h2>
+  <table>
+    <tr><th>Modelo</th><th>Versión</th><th class="n">Puntajes distintos</th><th class="n">Puntaje más común (proporción)</th><th class="n">Orden por pares</th><th class="n">CTR capturada</th></tr>
+    <tr><td rowspan="5">Qwen 3 4B</td><td><code>persona</code></td><td class="n">12</td><td class="n">0.22 (44.6&nbsp;%)</td><td class="n">50.4&nbsp;%</td><td class="n">62.6&nbsp;%</td></tr>
+    <tr><td><code>persona_click</code></td><td class="n">19</td><td class="n">0.22 (25.2&nbsp;%)</td><td class="n">54.1&nbsp;%</td><td class="n">67.9&nbsp;%</td></tr>
+    <tr><td><code>goal_click</code></td><td class="n">16</td><td class="n">0.22 (35.7&nbsp;%)</td><td class="n">51.0&nbsp;%</td><td class="n">64.1&nbsp;%</td></tr>
+    <tr><td><code>medium_click</code></td><td class="n">18</td><td class="n">0.22 (32.3&nbsp;%)</td><td class="n">53.1&nbsp;%</td><td class="n">65.9&nbsp;%</td></tr>
+    <tr><td><code>baseline</code></td><td class="n">18</td><td class="n">0.80 (28.9&nbsp;%)</td><td class="n">56.1&nbsp;%</td><td class="n">69.6&nbsp;%</td></tr>
+    <tr><td rowspan="3">Gemma 4 26B</td><td><code>persona</code></td><td class="n">22</td><td class="n">0.02 (28.8&nbsp;%)</td><td class="n">46.1&nbsp;%</td><td class="n">60.2&nbsp;%</td></tr>
+    <tr><td><code>persona_click</code></td><td class="n">26</td><td class="n">0.07 (23.2&nbsp;%)</td><td class="n">48.3&nbsp;%</td><td class="n">61.9&nbsp;%</td></tr>
+    <tr><td><code>baseline</code></td><td class="n">26</td><td class="n">0.45 (29.6&nbsp;%)</td><td class="n">56.7&nbsp;%</td><td class="n">67.7&nbsp;%</td></tr>
+    <tr><td colspan="2">Elección al azar</td><td class="n">—</td><td class="n">—</td><td class="n">50.0&nbsp;%</td><td class="n">63.0&nbsp;%</td></tr>
+  </table>
+  <div class="bar"><span class="lab">CTR capturada, Qwen <code>persona</code></span><div class="track"><div class="fill" style="width:62.6%;background:var(--primary-60)">62.6&nbsp;%</div></div></div>
+  <div class="bar"><span class="lab">Elección al azar</span><div class="track"><div class="fill" style="width:63%;background:#9CA3AF">63.0&nbsp;%</div></div></div>
+  <div class="bar"><span class="lab">CTR capturada, Qwen <code>baseline</code></span><div class="track"><div class="fill" style="width:69.6%;background:var(--gold)">69.6&nbsp;%</div></div></div>
+  <h2>12.3 Qué añade</h2>
+  <ul>
+    <li><b>La persona con redacción de compra es azar en todas las medidas.</b> En Qwen ordena los pares como una moneda (50.4&nbsp;%) y captura lo mismo
+      que el azar; en Gemma rinde un poco peor que ambos.</li>
+    <li><b>El pico en 0.22 es la heurística de puntaje en acción.</b> El 44.6&nbsp;% de los puntajes de persona en Qwen valen exactamente 0.22: una
+      respuesta de 0.30 con sentimiento negativo tras el ajuste de −0.08 (§8.4). La redacción de clic reduce el pico a la mitad, que es una de las
+      formas en que ayuda.</li>
+    <li><b>El prompt simple es informativo, débil pero consistentemente.</b> Ordena bien el 56–57&nbsp;% de los pares en ambos modelos y captura unos siete
+      puntos de tasa de clic por encima del azar. Es el nivel que informa el trabajo publicado [8, 9] y está lejos de un pronosticador utilizable.</li>
+    <li><b>La mejora capturada es la cifra de negocio.</b> Frente al azar, el mejor prompt aquí recupera unos 6.6 puntos de la tasa de clic del mejor
+      titular en Qwen. Un bandido (§4.6) es el mecanismo que podría convertir en dinero una señal así de débil.</li>
+  </ul>
+  <div class="foot"><b>O<i>PB</i></b><span>12 · Análisis exploratorio</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s13">
+  <div class="eyebrow">13 · La superficie del producto</div>
+  <h1>Donde quien hace marketing <em>se encuentra con el puntaje</em></h1>
+  <p class="lead">El dashboard en React cubre el flujo completo: definir una audiencia, lanzar variantes, seguir el progreso en vivo y comparar
+    resultados. Las capturas son del entorno local con datos de ejemplo.</p>
+  <div class="cols">
+    <div class="fig"><img class="shot" src="../screenshots/dashboard.png" alt="Inicio del dashboard"><div class="cap">Inicio: cifras principales y las cuatro áreas de la aplicación.</div></div>
+    <div class="fig"><img class="shot" src="../screenshots/campaign-launcher.png" alt="Lanzador de campañas"><div class="cap">Lanzador de campañas, primer paso: nombre, descripción y segmento objetivo; después vienen variantes, objetivo y medio.</div></div>
+    <div class="fig"><img class="shot" src="../screenshots/segment-builder.png" alt="Constructor de segmentos"><div class="cap">Constructor de segmentos: nombre, descripción, rango de edad y geografía que forman la persona.</div></div>
+    <div class="fig"><img class="shot" src="../screenshots/analytics.png" alt="Analítica"><div class="cap">Analítica: puntaje promedio diario y comparación por tipo de estímulo.</div></div>
+  </div>
+  <h2>13.1 Qué le dice y qué no le dice la superficie al usuario</h2>
+  <div class="cols">
+    <div class="box green">
+      <h4>Bien resuelto</h4>
+      <ul>
+        <li>El objetivo y el medio se preguntan con palabras sencillas donde se escribe la variante.</li>
+        <li>Cada resultado muestra la reacción en primera persona junto al puntaje, para que el usuario juzgue el razonamiento.</li>
+        <li>El progreso llega en vivo por WebSocket hasta que la corrida termina o falla.</li>
+      </ul>
+    </div>
+    <div class="box red">
+      <h4>Carencias</h4>
+      <ul>
+        <li>Junto al puntaje no se muestra el estado de la evaluación ni la incertidumbre (recomendado en §3).</li>
+        <li>El detalle de segmento muestra porcentajes de afinidad calculados a partir del orden de la lista, no de datos.</li>
+        <li>El modo oscuro tiene títulos ilegibles; la página de acceso no ofrece SSO.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>13 · La superficie del producto</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s14">
+  <div class="eyebrow">14 · Revisión crítica</div>
+  <h1>Lo que la evidencia <em>no establece</em></h1>
+  <h2>14.1 Amenazas a la validez</h2>
+  <table>
+    <tr><th>Tipo</th><th>Amenaza</th><th>Efecto sobre las conclusiones</th></tr>
+    <tr><td>Constructo</td><td>Los clics en titulares de un sitio de noticias no son compras, registros ni ingresos de campaña</td><td>La persona podría rendir mejor en los resultados que busca el producto; estos datos no pueden mostrarlo</td></tr>
+    <tr><td>Constructo</td><td>Un solo segmento genérico; Upworthy no tiene datos demográficos de la audiencia</td><td>Nunca se le dio a la persona una audiencia real y específica</td></tr>
+    <tr><td>Interna</td><td><code>persona_click</code> se escribió sabiendo que los datos eran titulares de noticias</td><td>Su ventaja sobre la redacción genérica de la app puede ser en parte ajuste a la medida</td></tr>
+    <tr><td>Interna</td><td>El mismo agente escribió los prompts y el arnés</td><td>Mitigado con huellas, semillas fijas y el informe de cada corrida, no eliminado</td></tr>
+    <tr><td>Interna</td><td>Las corridas locales restringen la salida a JSON con razonamiento apagado; el camino de Claude no</td><td>Los resultados entre modelos no son estrictamente comparables</td></tr>
+    <tr><td>Externa</td><td>Solo ganadores claros (<i>p</i> &lt; 0.05), de 2013–2015</td><td>Las competencias cerradas, el caso común en la práctica, no se han probado</td></tr>
+    <tr><td>Externa</td><td>El modelo que usa la app se corrió en diez pruebas</td><td>No se sabe nada de Claude a una escala útil</td></tr>
+    <tr><td>Estadística</td><td>Once diferencias por corrida, sin corrección por multiplicidad</td><td>Las diferencias al límite (p. ej. −7.0, de −13.5 a −0.1) podrían no sobrevivir a Holm</td></tr>
+    <tr><td>Estadística</td><td>Detectar 3 puntos requiere ≈ 730 pruebas; solo califican 282</td><td>Todas las comparaciones de objetivo y medio hasta ahora tienen poca potencia</td></tr>
+    <tr><td>Contaminación</td><td>El archivo es público</td><td>Un modelo pudo verlo en su entrenamiento; eso favorecería, no perjudicaría, a la persona</td></tr>
+    <tr><td>Análisis</td><td>Las medidas del capítulo 12 se eligieron después de los resultados principales</td><td>Exploratorias; deben preregistrarse en el conjunto confirmatorio</td></tr>
+  </table>
+  <h2>14.2 Límites del sistema</h2>
+  <ul>
+    <li><b>El camino interactivo ignora el comportamiento.</b> El insumo distintivo del producto, el comportamiento observado, llega al prompt solo por un DAG.</li>
+    <li><b>Una respuesta por variante.</b> Sin muestreo, sin intervalo por variante, y el caché hace idénticas las repeticiones.</li>
+    <li><b>Puntaje sin calibrar.</b> El valor de 0 a 1 no es una probabilidad y no debe presentarse como tal.</li>
+    <li><b>Riesgo de estereotipos.</b> Las reacciones de la persona pueden cargar estereotipos demográficos [6]; hay que leer las reacciones, no solo los puntajes.</li>
+    <li><b>Aislamiento por convención.</b> Sin seguridad a nivel de fila, un filtro olvidado filtra datos entre organizaciones.</li>
+    <li><b>Infraestructura sin probar en un clúster.</b> La imagen está probada de punta a punta; los manifiestos no.</li>
+  </ul>
+  <div class="box red">
+    <h4>Una demo convincente puede ocultar un eslabón faltante</h4>
+    <p>La ingesta, las variables y la inferencia funcionan cada una y cada una tiene pruebas. Pero el camino por el que hace clic el usuario no
+      conecta los datos de comportamiento con el prompt, y una persona que suena convincente eligió ganadores no mejor que el azar. Las pruebas
+      por capa no podían mostrar ninguna de las dos cosas; solo lo hizo una prueba de punta a punta contra resultados reales.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>14 · Revisión crítica</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s15">
+  <div class="eyebrow">15 · Hoja de ruta de investigación</div>
+  <h1>De "predice a la ganadora" a <em>"la encuentra antes"</em></h1>
+  <p class="lead">La primera promesa ya se probó y no está respaldada. La segunda se puede probar, y el trabajo publicado sugiere que se sostiene
+    incluso cuando el predictor es débil [8].</p>
+  <h2>15.1 Técnicas</h2>
+  <table>
+    <tr><th>#</th><th>Técnica</th><th>Qué corrige</th><th>Impacto</th><th>Costo</th></tr>
+    <tr><td>1</td><td>Calificación por similitud semántica [12]</td><td>Puntajes gruesos, empates, el pico en 0.22</td><td>Alto</td><td>Bajo</td></tr>
+    <tr><td>2</td><td>Comparación por pares en ambos órdenes + Bradley–Terry [13, 21]</td><td>Empates; el puntaje individual ordena mal</td><td>Alto</td><td>Medio</td></tr>
+    <tr><td>3</td><td>Muestreo repetido y conjuntos de modelos [14]</td><td>Una respuesta por segmento; sin incertidumbre</td><td>Medio</td><td>Bajo</td></tr>
+    <tr><td>4</td><td>Puntajes por probabilidad de tokens (modelos locales)</td><td>Puntajes discretos</td><td>Medio</td><td>Bajo</td></tr>
+    <tr><td>5</td><td>Entrenamiento con resultados reales [10, 11]</td><td>Sin señal de entrenamiento</td><td>El mayor</td><td>Alto</td></tr>
+    <tr><td>6</td><td>El modelo como prior de una prueba de bandido [8]</td><td>Convierte un predictor débil en clics ahorrados</td><td>Alto</td><td>Medio</td></tr>
+    <tr><td>7</td><td>Inferencia potenciada por predicción [15, 16]</td><td>Márgenes de error válidos con una muestra real pequeña</td><td>Alto</td><td>Medio</td></tr>
+    <tr><td>8</td><td>Separación de ajuste y prueba, preregistro, Holm, potencia</td><td>Sobreajustar los prompts a los datos de prueba</td><td>Alto</td><td>Bajo</td></tr>
+    <tr><td>9</td><td>Calibración (isotónica o logística)</td><td>El puntaje no es una probabilidad</td><td>Medio</td><td>Bajo</td></tr>
+  </table>
+  <p class="small muted">El impacto y el costo son estimaciones relativas para este código, no mediciones.</p>
+  <h2>15.2 Fases</h2>
+  <table>
+    <tr><th>Fase</th><th>Trabajo</th><th>Costo</th><th>Terminada cuando</th></tr>
+    <tr><td>1. Arnés</td><td>τ de Kendall, mejora capturada, Holm, separación fija de ajuste y prueba</td><td>Gratis, ≈ 1 día</td><td>Cada corrida informa esto sobre una separación fija</td></tr>
+    <tr><td>2. Puntaje</td><td>Similitud semántica; pares + Bradley–Terry; muestreo si quedan empates</td><td>Gratis en Qwen</td><td>Un método supera al prompt simple en pruebas reservadas, tras la corrección</td></tr>
+    <tr><td>3. Claude</td><td>El mejor método de la fase 2 en más de 200 pruebas</td><td>≈ 8–25 USD, aprobado y con tope</td><td>El resultado se sostiene en el modelo que usa la app</td></tr>
+    <tr><td>4. Producto</td><td>Prior de bandido en <code>variant_competition</code>; piloto con inferencia potenciada; puntajes calibrados</td><td>Medio</td><td>Una repetición sobre Upworthy pierde menos clics que un reparto parejo</td></tr>
+    <tr><td>5. Entrenamiento</td><td>Ordenador o ajuste fino con resultados exploratorios; después, los eventos propios de la plataforma</td><td>Alto</td><td>Supera a la fase 2 en el conjunto confirmatorio</td></tr>
+  </table>
+  <h2>15.3 Reglas de decisión, fijadas de antemano</h2>
+  <table>
+    <tr><th>Resultado</th><th>Decisión</th></tr>
+    <tr><td>Un método de la fase 2 supera al prompt simple en datos reservados</td><td>Adoptarlo como puntaje por defecto; repetir en Claude</td></tr>
+    <tr><td>Ningún método supera al prompt simple</td><td>Hacer del prompt simple el valor por defecto; dejar las personas solo para reacciones cualitativas</td></tr>
+    <tr><td>La repetición con bandido ahorra clics incluso con un predictor débil</td><td>Encabezar con ello la promesa del producto</td></tr>
+    <tr><td>Nada supera al azar en datos reservados</td><td>Dejar de citar precisión de predicción; posicionar el producto como herramienta de redacción y revisión</td></tr>
+  </table>
+  <div class="foot"><b>O<i>PB</i></b><span>15 · Hoja de ruta de investigación</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s16">
+  <div class="eyebrow">16 · Conclusión</div>
+  <h1>Lo bastante sólido para medir, <em>aún no para confiar</em></h1>
+  <h2>16.1 Respuestas a las preguntas de investigación</h2>
+  <table>
+    <tr><th>PI</th><th>Respuesta</th></tr>
+    <tr><td>PI1 · ¿Mejor que el azar?</td><td><b>Solo cuando la pregunta coincide con el resultado, y apenas.</b> Con la redacción de compra por defecto de la app,
+      la persona eligió titulares ganadores al nivel del azar en ambos modelos locales (27.8&nbsp;% y 24.3&nbsp;% frente a 28.6&nbsp;%) y ordenó los pares como una
+      moneda. La redacción de clic llevó a Qwen al 36.0&nbsp;%, una ganancia significativa de 8.3 puntos.</td></tr>
+    <tr><td>PI2 · ¿Aporta algo la persona?</td><td><b>No con estos datos.</b> Un prompt simple sin persona superó a todas las versiones con persona en ambos modelos,
+      de forma significativa en tres de cuatro comparaciones equivalentes, y capturó más clics. Coincide con el trabajo publicado [8, 9]. La persona
+      todavía podría ayudar con compras, segmentos reales o detalle de comportamiento, que estos datos no pueden probar.</td></tr>
+    <tr><td>PI3 · ¿Es confiable la plataforma?</td><td><b>En gran medida, tras dos auditorías.</b> Las corridas llegan a un estado final, los inquilinos están separados en
+      código y caché, los identificadores se anonimizan antes de guardarse, producción rechaza valores inseguros, y la imagen ahora se construye y
+      corre sobre un sistema de archivos de solo lectura sin paquetes con vulnerabilidades conocidas. Quedan pendientes: sin seguridad a nivel de
+      fila, solo HS256, un endpoint síncrono sin límite y manifiestos sin probar en un clúster.</td></tr>
+    <tr><td>PI4 · ¿Valor real hoy?</td><td><b>Una herramienta de redacción y revisión bien construida con un predictor sin demostrar,</b> y un arnés de evaluación capaz
+      de notar la diferencia. El valor como filtro, como explicación o mediante un descubrimiento más rápido no se ha medido; el §3.4 y el §15
+      dicen cómo se mediría.</td></tr>
+  </table>
+  <h2>16.2 Valor real</h2>
+  <p>El activo más duradero del proyecto no es la persona sino la capacidad de verificarla. El arnés convirtió una intuición ("la persona suena
+    bien") en un número con intervalo, encontró que la redacción por defecto hacía la pregunta equivocada, dio lugar a los campos <code>goal</code>
+    y <code>medium</code>, y después mostró que ni siquiera la persona corregida supera a un prompt más simple. Es un resultado negativo, obtenido
+    a bajo costo (dos corridas locales sin costo de API y una prueba de humo en Claude por 0.43 USD), antes de que algún cliente se apoyara en el puntaje.</p>
+  <p>El trabajo de ingeniería importa por la misma razón. Un puntaje de una corrida que se quedó en <code>pending</code> sin avisar, de un caché
+    compartido entre inquilinos o de una imagen que no podía arrancar no sería evidencia de nada. Dos auditorías cerraron esos caminos, y la
+    segunda mostró que un CI en verde no es un despliegue que funciona.</p>
+  <h2>16.3 Qué cambiaría este veredicto</h2>
+  <ul>
+    <li>Un método de puntaje que supere al prompt simple en pruebas reservadas de Upworthy tras corregir por multiplicidad, confirmado en Claude.</li>
+    <li>Una repetición con bandido en la que el prior del modelo pierda menos clics que un reparto parejo.</li>
+    <li>Un piloto sobre campañas pasadas de un cliente, con compras o registros como resultado, donde el sandbox supere la conjetura escrita del propio equipo.</li>
+  </ul>
+  <div class="box gold">
+    <h4>Hallazgo central</h4>
+    <p>La plataforma ya es lo bastante sólida para que sus números signifiquen lo que dicen. Lo que dicen, hasta ahora, es que un prompt de persona
+      no elige ganadores reales mejor que una pregunta simple, y que hacer coincidir la pregunta con el resultado importa más que describir a la
+      persona. La promesa honesta del producto hoy es redacción, revisión y gobierno; la que se puede probar mañana es encontrar a las ganadoras
+      antes y con menos gasto desperdiciado.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>16 · Conclusión</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page tight" id="sref">
+  <div class="eyebrow">Referencias</div>
+  <h1>Referencias</h1>
+  <ol class="small">
+    <li>Argyle, L. P., Busby, E. C., Fulda, N., Gubler, J. R., Rytting, C. &amp; Wingate, D. (2023). Out of One, Many: Using Language Models to Simulate Human Samples. <i>Political Analysis</i>, 31(3).</li>
+    <li>Horton, J. J. (2023). Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus? NBER Working Paper 31122.</li>
+    <li>Brand, J., Israeli, A. &amp; Ngwe, D. (2023). Using GPT for Market Research. Harvard Business School Working Paper 23-062.</li>
+    <li>Aher, G., Arriaga, R. I. &amp; Kalai, A. T. (2023). Using Large Language Models to Simulate Multiple Humans and Replicate Human Subject Studies. <i>ICML</i>.</li>
+    <li>Santurkar, S., Durmus, E., Ladhak, F., Lee, C., Liang, P. &amp; Hashimoto, T. (2023). Whose Opinions Do Language Models Reflect? <i>ICML</i>.</li>
+    <li>Wang, A., Morgenstern, J. &amp; Dickerson, J. P. (2025). Large language models that replace human participants can harmfully misportray and flatten identity groups. <i>Nature Machine Intelligence</i>.</li>
+    <li>Matias, J. N., Munger, K., Le Quere, M. A. &amp; Ebersole, C. (2021). The Upworthy Research Archive, a time series of 32,487 experiments in U.S. media. <i>Scientific Data</i>, 8. osf.io/jd64p.</li>
+    <li>Ye, Z., Yoganarasimhan, H. &amp; Zheng, Y. (2025). LOLA: LLM-Assisted Online Learning Algorithm for Content Experiments. <i>Marketing Science</i>. arXiv:2406.02611.</li>
+    <li>Maiorano, A. C. (2026). Do Synthetic Personas Predict Real Audience Response? A Sim-to-Real Study Where a No-Persona Baseline Beats Persona-Based Copy Simulation. arXiv:2609.25010 (preprint).</li>
+    <li>Clark, N. Predict, Observe, Retrain: Can a Language Model Learn to Pick A/B Test Winners from Its Own Feedback Loop? SSRN 7323738 (preprint).</li>
+    <li>Jung, J. &amp; An, D. (2026). Grounding Language Models in Revealed Audience Behavior. arXiv:2611.31999 (preprint).</li>
+    <li>Maier, B. F. et al. (2025). LLMs Reproduce Human Purchase Intent via Semantic Similarity Elicitation of Likert Ratings. arXiv:2510.08338.</li>
+    <li>Qin, Z. et al. (2024). Large Language Models are Effective Text Rankers with Pairwise Ranking Prompting. <i>Findings of NAACL</i>. arXiv:2306.17563.</li>
+    <li>Schoenegger, P., Tuminauskaite, I., Park, P. S. &amp; Tetlock, P. E. (2024). Wisdom of the Silicon Crowd: LLM Ensemble Prediction Capabilities Rival Human Crowd Accuracy. <i>Science Advances</i>.</li>
+    <li>Angelopoulos, A. N., Bates, S., Fannjiang, C., Jordan, M. I. &amp; Zrnic, T. (2023). Prediction-powered inference. <i>Science</i>, 382.</li>
+    <li>Valid Survey Simulations with Limited Human Data (2025). arXiv:2510.11408 (preprint).</li>
+    <li>Hevner, A. R., March, S. T., Park, J. &amp; Ram, S. (2004). Design Science in Information Systems Research. <i>MIS Quarterly</i>, 28(1).</li>
+    <li>Kohavi, R., Tang, D. &amp; Xu, Y. (2020). <i>Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing</i>. Cambridge University Press.</li>
+    <li>Efron, B. &amp; Tibshirani, R. J. (1993). <i>An Introduction to the Bootstrap</i>. Chapman &amp; Hall.</li>
+    <li>Holm, S. (1979). A Simple Sequentially Rejective Multiple Test Procedure. <i>Scandinavian Journal of Statistics</i>, 6(2).</li>
+    <li>Bradley, R. A. &amp; Terry, M. E. (1952). Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons. <i>Biometrika</i>, 39.</li>
+    <li>Byun, Y. et al. (2025). Valid Inference with Imperfect Synthetic Data. arXiv:2508.06635 (preprint).</li>
+  </ol>
+  <div class="box">
+    <h4>Fuentes del proyecto</h4>
+    <p>Documentos del repositorio: <code>docs/EVALUATION.md</code>, <code>docs/APPLIED_AI.md</code>, <code>docs/ARCHITECTURE.md</code>,
+      <code>docs/RESEARCH.md</code>, <code>docs/LESSONS_LEARNED.md</code>, <code>docs/BUSINESS_VALUE.md</code>. Registros de corridas:
+      <code>data/upworthy/runs/</code> (20261126-3arm, -qwen-4arm, -qwen-5arm, -gemma-3arm, -claude-smoke). Arnés:
+      <code>scripts/evaluate_upworthy.py</code>. Cifras del capítulo 12: <code>docs/thesis/exploratory_metrics.py</code>.</p>
+  </div>
+  <p class="small muted">Varias fuentes son preprints de 2026 sin revisión por pares; sus cifras son indicativas hasta que se repliquen.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>Referencias</span><span class="pn"></span></div>
+</section>
+
+<script>
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll("section.page"));
+  pages.forEach(function (p, i) { var n = p.querySelector(".pn"); if (n) n.textContent = String(i + 1); });
+  document.querySelectorAll(".tp").forEach(function (t) {
+    var target = document.getElementById(t.getAttribute("data-ref"));
+    t.textContent = target ? String(pages.indexOf(target) + 1) : "";
+  });
+})();
+</script>
+</body>
+</html>
