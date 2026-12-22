@@ -72,7 +72,7 @@ Python · FastAPI · React · TypeScript · Apache Kafka · Apache Airflow · Po
 - Claude has been checked on only 10 tests, too few to draw a conclusion.
 - Use it to generate and discuss ideas, not to replace a live A/B test.
 
-The method and all results are in [Evaluation](docs/EVALUATION.md).
+The method and all results are in [Evaluation](docs/EVALUATION.md). The [academic review](docs/thesis/Thesis.pdf) ([Spanish](docs/thesis/Thesis-esp.pdf)) discusses them in depth.
 
 ## Documentation
 
@@ -86,6 +86,7 @@ The method and all results are in [Evaluation](docs/EVALUATION.md).
 | [Applied AI](docs/APPLIED_AI.md) | Prompts, scoring and limits · [Research roadmap](docs/RESEARCH.md) |
 | [API](docs/api/README.md) | Endpoint reference |
 | [Engineering](docs/ENGINEERING.md) | Conventions · [Development](docs/DEVELOPMENT.md) · [Lessons learned](docs/LESSONS_LEARNED.md) |
+| [Academic review](docs/thesis/Thesis.pdf) | 19-page review of the design and the evaluation · [Spanish](docs/thesis/Thesis-esp.pdf) |
 
 ## License
 

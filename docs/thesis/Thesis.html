@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Synthetic Persona Sandbox: An Academic Review, first edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #003366; --primary-80: #1A4D80; --primary-60: #336699; --primary-30: #99BBDD; --primary-10: #E0EAF4;
+  --gold: #C8982A; --gold-light: #E8C46A; --dark: #1C1C2E; --mid: #6B7280; --light: #F4F6F9; --white: #FFFFFF;
+  --green: #27B97C; --green-ice: #E0F7EF; --red: #E03448; --red-ice: #FDE7EA; --orange: #F07020; --orange-ice: #FEF0E6;
+  --purple: #7C4DBD; --purple-ice: #EFE8F8;
+  --fd: 'Fraunces', Georgia, serif; --fb: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+@page { size: Letter; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--white); color: var(--dark); font-family: var(--fb);
+  font-size: 9.1pt; line-height: 1.43; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 8.5in; height: 11in; padding: 0.5in 0.6in 0.66in; position: relative; overflow: hidden;
+  page-break-after: always; break-after: page; }
+.page::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--gold)); }
+.foot { position: absolute; bottom: 0.32in; left: 0.62in; right: 0.62in; display: flex; justify-content: space-between;
+  font-size: 7.2pt; color: var(--mid); border-top: 1px solid var(--primary-10); padding-top: 5px; }
+.foot b { font-family: var(--fd); color: var(--primary); font-weight: 600; letter-spacing: .5px; }
+.foot b i { color: var(--gold); }
+.eyebrow { font-size: 7.4pt; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold); font-weight: 600;
+  display: flex; align-items: center; gap: 10px; margin: 0 0 4px; }
+.eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--gold); display: inline-block; }
+h1 { font-family: var(--fd); font-weight: 300; font-size: 19pt; line-height: 1.1; color: var(--primary); margin: 0 0 6px; }
+h1 em { font-style: italic; color: var(--gold); }
+h2 { font-family: var(--fd); font-weight: 400; font-size: 11.6pt; color: var(--primary); margin: 8px 0 2px; }
+h3 { font-size: 9.6pt; font-weight: 600; color: var(--primary-80); margin: 8px 0 2px; }
+p { margin: 0 0 5px; text-align: justify; hyphens: auto; }
+.lead { font-size: 9.7pt; color: var(--primary-80); margin-bottom: 6px; }
+code, .mono { font-family: 'Cascadia Mono', Consolas, 'Courier New', monospace; font-size: 8.2pt; color: var(--primary-80);
+  background: var(--primary-10); padding: 0 3px; border-radius: 3px; }
+table { width: 100%; border-collapse: collapse; font-size: 7.8pt; margin: 3px 0 6px; }
+th { background: var(--primary); color: #fff; font-weight: 500; font-size: 6.9pt; letter-spacing: 1.1px; text-transform: uppercase;
+  text-align: left; padding: 3px 5px; }
+td { padding: 2.6px 5px; border-bottom: 1px solid var(--primary-10); vertical-align: top; }
+tr:nth-child(even) td { background: #F7FAFD; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.cap { font-size: 7.6pt; color: var(--mid); margin: -2px 0 8px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.box { background: var(--primary-10); border-left: 3px solid var(--primary); padding: 7px 11px; border-radius: 0 6px 6px 0; margin: 6px 0 8px; }
+.box.gold { background: #FBF4E4; border-left-color: var(--gold); }
+.box.red { background: var(--red-ice); border-left-color: var(--red); }
+.box.green { background: var(--green-ice); border-left-color: var(--green); }
+.box h4 { margin: 0 0 3px; font-size: 7.2pt; letter-spacing: 2.4px; text-transform: uppercase; color: var(--primary); }
+.box.gold h4 { color: #8A6512; } .box.red h4 { color: #9B1C2C; } .box.green h4 { color: #0D5C3A; }
+.box p, .box li { font-size: 8.1pt; margin-bottom: 2px; }
+ul, ol { margin: 0 0 6px 16px; padding: 0; } li { margin-bottom: 2px; }
+.badge { display: inline-block; padding: 0 7px; border-radius: 10px; font-size: 7pt; font-weight: 600; white-space: nowrap; }
+.b-acc { background: var(--green-ice); color: #0D5C3A; } .b-rej { background: var(--red-ice); color: #9B1C2C; }
+.b-pro { background: var(--orange-ice); color: #8A3A08; } .b-sup { background: #ECEEF2; color: #4B5563; }
+.b-na { background: var(--purple-ice); color: #4B2A85; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0; }
+.stat { background: var(--light); border-radius: 6px; padding: 7px 9px; }
+.stat .v { font-family: var(--fd); font-size: 17pt; font-weight: 300; color: var(--dark); line-height: 1; }
+.stat .v small { font-size: 8pt; color: var(--gold); font-family: var(--fb); }
+.stat .l { font-size: 6.8pt; letter-spacing: 1.6px; text-transform: uppercase; color: var(--mid); margin-top: 3px; }
+.bar { display: flex; align-items: center; gap: 8px; margin: 3px 0; font-size: 7.8pt; }
+.bar .lab { width: 190px; text-align: right; color: var(--mid); flex-shrink: 0; }
+.bar .track { flex: 1; height: 15px; background: var(--light); border-radius: 3px; overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 3px; color: #fff; font-size: 7pt; font-weight: 600; display: flex; align-items: center; padding-left: 6px; }
+.flow { display: flex; flex-wrap: wrap; gap: 5px; align-items: stretch; margin: 6px 0; }
+.flow .st { flex: 1 1 0; min-width: 0; background: var(--primary-10); border-radius: 5px; padding: 5px 6px; font-size: 7.2pt; line-height: 1.3; }
+.flow .st b { display: block; color: var(--primary); font-size: 7.6pt; }
+.flow .st.g { background: #FBF4E4; } .flow .st.r { background: var(--red-ice); } .flow .st.gr { background: var(--green-ice); }
+.flow .ar { align-self: center; color: var(--gold); font-weight: 700; }
+img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px; display: block; }
+.fig { margin: 4px 0 8px; }
+/* cover */
+.cover { background: var(--primary); color: #fff; padding: 0.9in 0.8in;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 48px 48px; }
+.cover::before { height: 6px; }
+.cover .series { font-size: 8pt; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light); }
+.cover h1 { color: #fff; font-size: 34pt; margin-top: 1.2in; }
+.cover h1 em { color: var(--gold-light); }
+.cover .sub { font-family: var(--fd); font-weight: 300; font-size: 13pt; color: #D7E3F0; max-width: 5.6in; margin-top: 14px; }
+.cover .ed { display: inline-block; margin-top: 22px; border: 1px solid var(--gold); color: var(--gold-light); padding: 4px 12px;
+  border-radius: 14px; font-size: 8pt; letter-spacing: 2.5px; text-transform: uppercase; }
+.cover .meta { position: absolute; bottom: 0.9in; left: 0.8in; right: 0.8in; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 20px; }
+.cover .meta .k { font-size: 7pt; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px; }
+.cover .meta .vv { font-size: 10pt; color: #fff; } .cover .meta .vv span { display: block; font-size: 8.5pt; color: #B8CBE0; }
+.cover .mono-mark { position: absolute; top: 0.85in; right: 0.8in; font-family: var(--fd); font-weight: 600; font-size: 22pt; color: #fff; }
+.cover .mono-mark i { color: var(--gold-light); }
+.cover .disc { margin-top: 26px; max-width: 5.8in; font-size: 8.4pt; color: #C9D7E6; border-left: 2px solid var(--gold); padding-left: 12px; }
+.toc { columns: 1; font-size: 9pt; }
+.toc div { display: flex; gap: 8px; padding: 3.2px 0; border-bottom: 1px dotted var(--primary-30); }
+.toc div span:first-child { width: 26px; color: var(--gold); font-weight: 600; }
+.toc div span:nth-child(2) { flex: 1; } .toc div span:last-child { color: var(--mid); }
+.kw { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.kw span { font-size: 7pt; padding: 1px 8px; border-radius: 10px; background: var(--primary-10); color: var(--primary-80); }
+.small { font-size: 8pt; } .muted { color: var(--mid); }
+.page.tight { font-size: 8.75pt; line-height: 1.38; }
+.page.tight table { font-size: 7.5pt; } .page.tight td { padding: 2.2px 5px; }
+.page.tight .box p, .page.tight .box li { font-size: 7.8pt; }
+
+.cols .fig .cap { margin-top: 3px; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="series">OPB Reference Series · Academic Review</div>
+  <div class="mono-mark">O<i>PB</i></div>
+  <h1>Does the persona<br>predict the winner?<br><em>First edition</em></h1>
+  <div class="sub">An engineering and evaluation review of the Synthetic Persona Sandbox, a multi-tenant platform that asks a language
+    model to react to marketing variants as a described audience segment, measured against 200 real headline A/B tests whose
+    winners are known.</div>
+  <div class="ed">Edition 1 · repository state of 22 December 2026</div>
+  <div class="disc">This document is a technical and critical review, not a commercial proposal. Every figure comes from the project's
+    own run records (<span class="mono" style="background:transparent;color:#E8C46A">data/upworthy/runs/</span>), from its code and
+    from published research cited in the references. Most of the hardening, the evaluation harness and the documentation were produced
+    by an AI coding agent working at the owner's request. The ordering and captured-click figures in chapter 12 were computed for this
+    review and are exploratory.</div>
+  <div class="meta">
+    <div><div class="k">Author</div><div class="vv">Octavio Pérez Bravo<span>Data &amp; AI Strategy Architect</span></div></div>
+    <div><div class="k">Subject system</div><div class="vv">Synthetic Persona Sandbox<span>Repository state of 22 Dec 2026</span></div></div>
+    <div><div class="k">Date</div><div class="vv">December 2026<span>Edition 1</span></div></div>
+  </div>
+</section>
+
+
+<section class="page tight" id="sabs">
+  <div class="eyebrow">Contents</div>
+  <h1>Index</h1>
+  <div class="toc">
+    <div><span>—</span><span>Abstract</span><span class="tp" data-ref="sabs"></span></div>
+    <div><span>1</span><span>Introduction: problem, research questions and scope</span><span class="tp" data-ref="s1"></span></div>
+    <div><span>2</span><span>Context: the cost of testing and the record of synthetic respondents</span><span class="tp" data-ref="s2"></span></div>
+    <div><span>3</span><span>Business value: hypothesis, mechanisms, costs and how to prove it</span><span class="tp" data-ref="s3"></span></div>
+    <div><span>4</span><span>Theoretical framework: elicitation, ranking, statistics and decisions</span><span class="tp" data-ref="s4"></span></div>
+    <div><span>5</span><span>Methodology: design science, audits and protocol hygiene</span><span class="tp" data-ref="s5"></span></div>
+    <div><span>6</span><span>Architecture: two paths to the model</span><span class="tp" data-ref="s6"></span></div>
+    <div><span>7</span><span>The perimeter: tenancy, privacy and production guards</span><span class="tp" data-ref="s7"></span></div>
+    <div><span>8</span><span>Persona inference: prompt, goal, medium and score</span><span class="tp" data-ref="s8"></span></div>
+    <div><span>9</span><span>Hardening: what two audits found</span><span class="tp" data-ref="s9"></span></div>
+    <div><span>10</span><span>Evaluation design: the Upworthy archive as ground truth</span><span class="tp" data-ref="s10"></span></div>
+    <div><span>11</span><span>Results: three models, five prompts</span><span class="tp" data-ref="s11"></span></div>
+    <div><span>12</span><span>Exploratory analysis: score shape, ordering and captured clicks</span><span class="tp" data-ref="s12"></span></div>
+    <div><span>13</span><span>The product surface</span><span class="tp" data-ref="s13"></span></div>
+    <div><span>14</span><span>Critical review: threats to validity and limits</span><span class="tp" data-ref="s14"></span></div>
+    <div><span>15</span><span>Research roadmap: techniques and decision rules</span><span class="tp" data-ref="s15"></span></div>
+    <div><span>16</span><span>Conclusion: answers to the research questions and actual value</span><span class="tp" data-ref="s16"></span></div>
+    <div><span>—</span><span>References</span><span class="tp" data-ref="sref"></span></div>
+  </div>
+  <div class="eyebrow" style="margin-top:10px">Abstract</div>
+  <p>Synthetic respondents, language models prompted to answer as members of a population, are offered as a way to test marketing
+    before money is spent. This review examines the Synthetic Persona Sandbox, a platform that builds a persona from a segment
+    definition, shows it a stimulus (ad copy, a price change or a promotion) and turns its reply into a 0–1 score for comparing
+    variants. It describes the system as built (FastAPI, an asynchronous worker, Kafka ingestion with anonymization, Airflow, a React
+    dashboard and Kubernetes manifests), the defects two audits found, and an evaluation against the Upworthy Research Archive.</p>
+  <p>On 200 headline tests with a clear winner, the app's persona prompt, worded around purchase, picked the real winner in 27.8&nbsp;% of
+    tests on Qwen 3 4B, against 28.6&nbsp;% for random choice. Rewording the outcome to clicks raised it to 36.0&nbsp;% (+8.3 points, 95&nbsp;% interval
+    +3.2 to +13.5). A plain prompt with no persona reached 39.9&nbsp;%. Gemma 4 26B gave the same order at lower levels; Claude Sonnet 4.6, the
+    model the app calls, has been run on ten tests only. Measured by ordering of all headlines and by clicks captured, the persona with
+    purchase wording is indistinguishable from chance. The central finding is that the engineering is now sound enough to measure the
+    product's claim, and the measurement does not yet support it: the persona does not beat a plain prompt, which matches published
+    work. The review proposes moving the claim from prediction to faster, cheaper discovery, and a phased plan to test it.</p>
+  <div class="kw"><span>synthetic respondents</span><span>persona prompting</span><span>A/B testing</span><span>LLM evaluation</span>
+    <span>bootstrap intervals</span><span>multi-armed bandits</span><span>privacy by design</span><span>multi-tenancy</span><span>marketing analytics</span></div>
+  <div class="foot"><b>O<i>PB</i></b><span>Synthetic Persona Sandbox · An academic review · O. Pérez Bravo</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s1">
+  <div class="eyebrow">01 · Introduction</div>
+  <h1>A score is only worth <em>what it predicts</em></h1>
+  <p class="lead">A marketer who compares four variants wants to know which one real people will prefer. A number from 0 to 1 that
+    sounds plausible but does not track that preference is worse than no number, because it is trusted.</p>
+  <h2>1.1 Motivation</h2>
+  <p>Live A/B tests measure real behaviour but need traffic, budget and weeks, and the losing variant spends money while the test runs.
+    Below a certain budget, many choices between variants are made on intuition. Language models offer a tempting shortcut: describe the
+    audience, show the model the variants and read off which one "the audience" prefers. Studies since 2023 show that models can reproduce
+    some aggregate human patterns [1–4]; others show that they flatten and misportray groups [5, 6]. Whether a persona prompt can pick the
+    winning variant of a real campaign is an empirical question, and an answerable one, because archives of real tests exist [7].</p>
+  <h2>1.2 Problem statement</h2>
+  <p>The project builds a platform that turns a segment definition into a persona, scores marketing stimuli with a language model and ranks
+    variants by score. The review asks two things of it: whether the platform around the model is dependable enough that its numbers mean
+    what they say, and whether those numbers pick the variants that real people chose.</p>
+  <h2>1.3 Research questions</h2>
+  <table>
+    <tr><th>RQ</th><th>Question</th><th>Answered in</th></tr>
+    <tr><td>RQ1</td><td>Does a language model prompted as a segment persona pick the variant real people preferred more often than chance?</td><td>§10–§12</td></tr>
+    <tr><td>RQ2</td><td>Does the persona add anything over a plain prompt that asks the same question without one?</td><td>§11, §12</td></tr>
+    <tr><td>RQ3</td><td>Can the platform around the model (tenancy, privacy, queueing, deployment) be made dependable enough that its measurements can be trusted?</td><td>§6–§9</td></tr>
+    <tr><td>RQ4</td><td>What is the system's actual value at its current stage, and what evidence would establish more?</td><td>§3, §14–§16</td></tr>
+  </table>
+  <h2>1.4 Contributions</h2>
+  <ul>
+    <li>The architecture as built on 22 December 2026, separated from what the original plan described where the two diverge (§6–§8).</li>
+    <li>A record of the defects found by an audit in November and a deployment audit in December, and the rule each left (§9).</li>
+    <li>A reproducible evaluation on 200 real headline tests with three models and five prompts, paired bootstrap intervals and prompt
+      fingerprints (§10–§11), and an exploratory reading of score shape, ordering and captured clicks (§12).</li>
+    <li>A reframing of the product claim and a phased research plan with decision rules fixed in advance (§15).</li>
+  </ul>
+  <h2>1.5 Scope and conventions</h2>
+  <p>The review covers the repository state of 22 December 2026 (62 commits on the main branch, the last being the merge of pull request
+    #28). It does not test real campaigns, real customer segments or purchases; §14 states what that leaves open. Code identifiers, prompt
+    version names (<code>persona</code>, <code>baseline</code>) and metric names are kept in their original form. "Points" means percentage
+    points. Intervals are 95&nbsp;% unless stated.</p>
+  <div class="box">
+    <h4>Conflict of interest</h4>
+    <p>The author is the product owner. The evaluation harness, most of the hardening and the documentation were produced by an AI coding
+      agent at the owner's request, and the same agent wrote the prompt versions it then measured. The review therefore cites only recorded
+      runs, reports negative results with the same prominence as positive ones and treats self-measurement as a threat to validity (§14).</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>1 · Introduction</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s2">
+  <div class="eyebrow">02 · Context</div>
+  <h1>Testing is expensive, and <em>silicon samples</em> are contested</h1>
+  <h2>2.1 The cost of finding out</h2>
+  <p>Online controlled experiments are the standard for learning what works [18], but they have a price: enough traffic to separate the
+    variants, time, and the clicks or sales lost to the variants that turn out worse. Each method a team can use instead trades away part
+    of that evidence.</p>
+  <table>
+    <tr><th>Method</th><th>Strength</th><th>Weakness</th></tr>
+    <tr><td>Live A/B test</td><td>Measures real behaviour</td><td>Needs traffic, budget and weeks; the losing variant spends money</td></tr>
+    <tr><td>Focus group</td><td>Rich explanations</td><td>Slow, small; people say what they think they should</td></tr>
+    <tr><td>Survey</td><td>Cheap at scale</td><td>Measures stated intent, not behaviour</td></tr>
+    <tr><td>Intuition</td><td>Fast and free</td><td>Depends on who is deciding</td></tr>
+  </table>
+  <h2>2.2 The record of synthetic respondents</h2>
+  <p>Argyle et al. [1] conditioned GPT-3 on demographic backstories and reproduced the distribution of answers of American subgroups on
+    political surveys, calling the result a "silicon sample". Horton [2] replicated classic behavioural-economics experiments with a
+    simulated <i>homo silicus</i>. Brand, Israeli and Ngwe [3] found that GPT's simulated willingness to pay moved with price and product
+    attributes in economically sensible ways. Aher et al. [4] replicated several human-subject studies and also found distortions.</p>
+  <p>The critical record is as large. Santurkar et al. [5] showed that the opinions models express align poorly with many demographic groups,
+    even when the model is told which group to represent. Wang, Morgenstern and Dickerson [6] found that prompting a model with an identity
+    tends to misportray the group and flatten its internal variety. Two lessons follow for a product: aggregate plausibility is not
+    prediction, and identity prompts can add stereotype as easily as signal.</p>
+  <h2>2.3 Headline testing as a benchmark</h2>
+  <p>The Upworthy Research Archive [7] holds 32,487 headline experiments run on a US news site between 2013 and 2015, with impressions and
+    clicks per headline. Because winners are known, it has become a common benchmark for this exact question.</p>
+  <table>
+    <tr><th>Finding</th><th>Source</th></tr>
+    <tr><td>A generic-reader prompt beats a ten-persona panel on Upworthy (Kendall τ 0.36 against 0.08; top-1 49&nbsp;% against 35&nbsp;%) on three Gemini models</td><td>Maiorano, 2026 [9]</td></tr>
+    <tr><td>Prompted LLMs are only slightly better than random on 17,681 Upworthy tests; a fine-tuned Llama-3-8B does a little better; an LLM-informed bandit beats both</td><td>Ye, Yoganarasimhan &amp; Zheng, 2025 [8]</td></tr>
+    <tr><td>A model retrained on earlier test outcomes picks 52.8&nbsp;% of decisive winners, against 25.6&nbsp;% for random</td><td>Clark [10]</td></tr>
+    <tr><td>The gap is set by the training signal, not by model size or prompting</td><td>Jung &amp; An, 2026 [11]</td></tr>
+  </table>
+  <p>Several of these are 2026 preprints that have not been peer reviewed; their numbers are read as indicative. Their direction is
+    consistent: prompting alone, with or without a persona, predicts headline winners weakly, and what helps is a training signal from real
+    outcomes or using the model's guess as a starting point for a live test.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>2 · Context</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s3">
+  <div class="eyebrow">03 · Business value</div>
+  <h1>A cheap first filter, <em>if it filters</em></h1>
+  <p class="lead">The platform is meant to sit before a live test, not to replace it: draft several variants, drop the weak ones cheaply,
+    and send fewer, stronger ones to the real test.</p>
+  <div class="flow">
+    <div class="st"><b>Brief</b>audience and objective</div><div class="ar">→</div>
+    <div class="st"><b>Draft variants</b>copy, price, promotion</div><div class="ar">→</div>
+    <div class="st g"><b>Sandbox</b>score, sentiment and reaction per variant</div><div class="ar">→</div>
+    <div class="st"><b>Live A/B test</b>fewer, stronger variants</div><div class="ar">→</div>
+    <div class="st gr"><b>Scale the winner</b></div>
+  </div>
+  <h2>3.1 Value mechanisms and their evidence status</h2>
+  <table>
+    <tr><th>Mechanism</th><th>How it would create value</th><th>Status</th></tr>
+    <tr><td>Prediction</td><td>The top-scored variant is the one real people prefer</td><td><span class="badge b-rej">Measured, not supported</span> persona ≤ plain prompt (§11)</td></tr>
+    <tr><td>Filtering</td><td>The lowest-scored variants are reliably bad, so dropping them loses little</td><td><span class="badge b-pro">Unmeasured</span> needs ordering metrics (§12)</td></tr>
+    <tr><td>Explanation</td><td>The first-person reaction helps a copywriter rewrite before review</td><td><span class="badge b-pro">Unmeasured</span> qualitative only</td></tr>
+    <tr><td>Faster discovery</td><td>The model's guess starts a bandit test that moves traffic to the winner sooner</td><td><span class="badge b-sup">Literature supports</span> [8]; not built</td></tr>
+    <tr><td>Governance</td><td>One place, per organization, for audiences, variants, results and an audit trail</td><td><span class="badge b-acc">Built</span> (§7)</td></tr>
+  </table>
+  <h2>3.2 Users</h2>
+  <p>Campaign managers compare variants before committing budget; copywriters read why a message might not land; analysts review history and
+    compare stimulus types; administrators keep each organization's data, members and API keys separate. Four roles (viewer, analyst,
+    marketer, admin) map to these uses (§7).</p>
+  <h2>3.3 Costs</h2>
+  <table>
+    <tr><th>Item</th><th class="n">Measured or estimated</th></tr>
+    <tr><td>One Claude Sonnet 4.6 call</td><td class="n">≈ $0.003 at list price (smoke run: $0.43 for 129 calls)</td></tr>
+    <tr><td>Comparing four variants once</td><td class="n">≈ $0.01–0.02</td></tr>
+    <tr><td>Full 200-test evaluation on Claude</td><td class="n">≈ $8 estimated</td></tr>
+    <tr><td>Local models (Ollama)</td><td class="n">No API cost; 1.2 s (Qwen 4B) to 6.4 s (Gemma 26B) per call on an 8 GB GPU</td></tr>
+    <tr><td>Hosting (database, queue, vector store, streaming, monitoring)</td><td class="n">Not yet costed</td></tr>
+  </table>
+  <p>Model cost is negligible next to media spend. The cost that matters is a wrong decision taken on a trusted score, which is why
+    evidence status, not price, decides the product's value.</p>
+  <h2>3.4 How value would be proven</h2>
+  <p>A pilot on the customer's own past campaigns: pick campaigns with at least two variants and a known winner, set the goal to what each
+    campaign measured, simulate the variants blind, and compare the sandbox's choice with chance and with the team's own guess written down
+    beforehand. If it beats the team clearly, use it as a filter before live tests; if it matches the team, use it only where no expert is
+    available; if it is no better than chance, do not use it for decisions. Until such a pilot is done, no savings or accuracy figure
+    should be quoted. Prediction-powered inference (§4.6) lets a small real sample correct many simulated ones with valid error bars.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>3 · Business value</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s4">
+  <div class="eyebrow">04 · Theoretical framework</div>
+  <h1>How a score is elicited decides <em>what it can rank</em></h1>
+  <h2>4.1 Persona conditioning</h2>
+  <p>A persona prompt places a description of a population member in the system prompt and asks the model to answer as that person. The
+    hope is that conditioning shifts the model's output distribution toward the group's. The risk, documented in §2.2, is that it shifts it
+    toward the model's stereotype of the group instead. A persona can therefore help, hurt or do nothing, and only comparison against the
+    same prompt without the persona can tell which.</p>
+  <h2>4.2 Pointwise versus pairwise judgement</h2>
+  <p>The platform scores each variant alone (pointwise) and ranks by score. Language-model ranking research finds that judging two items at
+    a time ranks markedly better than scoring each in isolation [13], at the cost of more calls and a known position bias, which is handled
+    by asking in both orders. Pairwise judgements are combined into one strength per item with the Bradley–Terry model [21], where
+    P(<i>i</i> beats <i>j</i>) = <i>s<sub>i</sub></i> / (<i>s<sub>i</sub></i> + <i>s<sub>j</sub></i>), which yields a full ranking without ties.</p>
+  <h2>4.3 Verbalized numbers are coarse</h2>
+  <p>Asked for a number, models favour a few round values. Maier et al. [12] found that direct numeric ratings were narrow and skewed, and
+    proposed semantic similarity rating: the model writes a free reaction, which is embedded and compared with anchor statements to give a
+    distribution over a Likert scale; on 57 purchase-intent surveys this reached 90&nbsp;% of human test–retest reliability. Coarse scores matter
+    for ranking because ties at the top make a choice impossible.</p>
+  <h2>4.4 One reply is one sample</h2>
+  <p>At temperature 0.7 a model's reply is a draw from a distribution. Averaging several draws, or several models, reduces variance and
+    gives an uncertainty band; an ensemble of twelve models matched a crowd of 925 human forecasters [14]. A disk cache keyed by the prompt,
+    as this platform has, makes a repeated call return the same draw, which saves money but means a rerun is not a new sample.</p>
+  <h2>4.5 Statistics for a few hundred tests</h2>
+  <ul>
+    <li><b>Top-1 credit with ties.</b> A prompt earns 1 when its top score goes to the real winner, shared 1/<i>k</i> across <i>k</i> tied tops;
+      random choice earns the mean of 1/<i>n</i> over tests with <i>n</i> headlines.</li>
+    <li><b>Paired bootstrap.</b> Intervals come from resampling whole tests 2,000 times [19]; differences between prompts are paired by test,
+      which removes between-test variance.</li>
+    <li><b>Power.</b> With a per-test standard deviation of paired differences near 0.29, detecting a 3-point difference at 80&nbsp;% power needs
+      about (2.8 × 0.29 / 0.03)² ≈ 730 tests.</li>
+    <li><b>Multiple comparisons.</b> Many differences per run inflate false positives; Holm's procedure [20] or one pre-named primary
+      comparison controls this.</li>
+  </ul>
+  <h2>4.6 From score to decision</h2>
+  <p>A score becomes a probability only after calibration against observed outcomes (isotonic or logistic). Two decision frameworks use a weak
+    predictor well. A multi-armed bandit with the model's guess as its prior moves live traffic toward the better variant sooner; Ye et al.
+    [8] report 4–9&nbsp;% more clicks than either pure model ranking or an even-split test. Prediction-powered inference [15] treats the model
+    as a biased predictor and corrects it with a small set of real outcomes, keeping confidence intervals valid; around 100 human responses
+    sufficed in a survey setting [16], whereas pooling synthetic and real data naively is biased [22].</p>
+  <div class="foot"><b>O<i>PB</i></b><span>4 · Theoretical framework</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s5">
+  <div class="eyebrow">05 · Methodology</div>
+  <h1>Build, audit, measure, <em>and record each step</em></h1>
+  <h2>5.1 Approach</h2>
+  <p>The project follows design science [17]: an artefact is built to address a practical problem and evaluated against it, and each
+    evaluation feeds the next design. Here the artefact is both the platform and the evaluation harness that judges it.</p>
+  <h2>5.2 Process and timeline</h2>
+  <table>
+    <tr><th>Period</th><th>Work</th><th class="n">Commits</th></tr>
+    <tr><td>5–30 May 2026</td><td>First build: API, worker, ingestion, DAGs, dashboard, infrastructure</td><td class="n">13</td></tr>
+    <tr><td>16–20 Nov 2026</td><td>Code audit and hardening; CI with integration tests; tenancy and security fixes</td><td class="n">22</td></tr>
+    <tr><td>26–27 Nov 2026</td><td>Upworthy harness and runs on Qwen, Gemma and Claude; stimulus <code>goal</code> and <code>medium</code></td><td class="n">8</td></tr>
+    <tr><td>1–11 Dec 2026</td><td>Documentation suite, research roadmap, dependency policy</td><td class="n">10</td></tr>
+    <tr><td>22 Dec 2026</td><td>Deployment audit: image, alerts, vulnerable dependencies, user and operations guides</td><td class="n">9</td></tr>
+  </table>
+  <h2>5.3 Measurement protocol</h2>
+  <ul>
+    <li><b>One change per comparison.</b> The first comparison mixed persona and outcome wording; it was split so that each prompt version
+      differs from its neighbour in one respect (§10).</li>
+    <li><b>Prompt fingerprints.</b> Each run records a hash of every system prompt; a different hash is a different version, whatever its name.</li>
+    <li><b>Fixed sample.</b> Tests are drawn with seed 42; later runs add a version and reuse cached replies for the others, so versions are
+      compared on identical tests and draws.</li>
+    <li><b>Nothing dropped silently.</b> Failures, crashes and retries are written to each results file; runs are stored per run, never
+      overwritten.</li>
+    <li><b>Sample size first.</b> An interim lead of 5 points at 57 tests became a 7-point deficit at 200 (§11.3); conclusions are drawn
+      only at the planned size.</li>
+    <li><b>Paid runs capped.</b> Claude runs need explicit approval and stop before any test that could exceed a <code>--max-usd</code> cap.</li>
+  </ul>
+  <h2>5.4 Size of the artefact</h2>
+  <div class="stats">
+    <div class="stat"><div class="v">8,451</div><div class="l">Lines of Python (app)</div></div>
+    <div class="stat"><div class="v">5,903</div><div class="l">Lines of TypeScript</div></div>
+    <div class="stat"><div class="v">177</div><div class="l">Unit tests</div></div>
+    <div class="stat"><div class="v">10</div><div class="l">Integration regressions</div></div>
+  </div>
+  <table>
+    <tr><th>Area</th><th class="n">Python lines</th><th>Contents</th></tr>
+    <tr><td><code>api/</code></td><td class="n">3,794</td><td>Routes, auth, tenancy, worker, metrics, migration runner</td></tr>
+    <tr><td><code>ml/</code></td><td class="n">1,859</td><td>Persona prompt, model client, scoring, features, embeddings</td></tr>
+    <tr><td><code>ingestion/</code></td><td class="n">1,153</td><td>Kafka producers and consumer, anonymizer, Avro schemas</td></tr>
+    <tr><td><code>orchestration/</code></td><td class="n">1,052</td><td>Five Airflow DAGs and a lag sensor</td></tr>
+    <tr><td><code>scripts/</code></td><td class="n">593</td><td>Upworthy evaluation harness and fixture runners</td></tr>
+    <tr><td><code>tests/</code></td><td class="n">2,780</td><td>Unit, integration, load</td></tr>
+  </table>
+  <p class="small muted">The schema is four plain-SQL migrations. The CI pipeline runs lint, strict type checks, unit tests, Avro schema
+    parsing, integration tests against PostgreSQL and Redis, and the dashboard build; CodeQL scans both languages.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>5 · Methodology</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s6">
+  <div class="eyebrow">06 · Architecture</div>
+  <h1>Two paths to the model, <em>and only one uses behaviour</em></h1>
+  <p class="lead">Users reach the model through an interactive path (dashboard, API, queue, worker). Airflow reaches it through a batch path
+    that can include behavioural aggregates. The difference matters for every claim about "behaviour-aware" personas.</p>
+  <h2>6.1 Components</h2>
+  <table>
+    <tr><th>Component</th><th>Path</th><th>Responsibility</th></tr>
+    <tr><td>Dashboard</td><td><code>dashboard/</code></td><td>Segment builder, campaign launcher, live progress, results, analytics, admin</td></tr>
+    <tr><td>API</td><td><code>api/</code></td><td>Authentication, tenancy, CRUD, job submission, progress stream, metrics</td></tr>
+    <tr><td>Worker</td><td><code>api/workers/</code></td><td>Persona inference and result write (ARQ on Redis)</td></tr>
+    <tr><td>Ingestion</td><td><code>ingestion/</code></td><td>Kafka producers and consumer, anonymization, dead-letter topic</td></tr>
+    <tr><td>ML</td><td><code>ml/</code></td><td>Features, embeddings (Qdrant), persona prompt, scoring</td></tr>
+    <tr><td>Orchestration</td><td><code>orchestration/</code></td><td>Airflow 3 DAGs</td></tr>
+    <tr><td>Infrastructure</td><td><code>infra/</code></td><td>Dockerfiles, Kubernetes, Terraform, Prometheus and Grafana</td></tr>
+  </table>
+  <h2>6.2 The interactive path</h2>
+  <div class="flow">
+    <div class="st"><b>POST /simulate/run</b>auth, rate limit, segment belongs to org</div><div class="ar">→</div>
+    <div class="st"><b>Insert run</b>status pending, COMMIT</div><div class="ar">→</div>
+    <div class="st"><b>Enqueue</b>job id = run id; 202</div><div class="ar">→</div>
+    <div class="st g"><b>Worker</b>persona prompt + stimulus to the model</div><div class="ar">→</div>
+    <div class="st gr"><b>Write scores</b>completed or failed</div><div class="ar">→</div>
+    <div class="st"><b>WebSocket</b>progress, then final snapshot</div>
+  </div>
+  <ul>
+    <li>The row is committed <b>before</b> the job is enqueued; otherwise a fast worker can update a row that is not yet visible.</li>
+    <li>If the queue is down, the run is marked <code>failed</code> (<code>QUEUE_UNAVAILABLE</code>) and the API returns 503, leaving no orphan rows.</li>
+    <li>The blocking model call runs in a thread; at most five jobs run at once, each with a 120-second timeout (<code>WORKER_TIMEOUT</code>).</li>
+    <li>The WebSocket polls status once a second with a short-lived session and closes on completion or failure.</li>
+  </ul>
+  <h2>6.3 The batch path</h2>
+  <table>
+    <tr><th>DAG</th><th>Schedule</th><th>What it does</th></tr>
+    <tr><td><code>extract_segment_data</code></td><td>Manual</td><td>Feature engineering, then an embedding stored in Qdrant</td></tr>
+    <tr><td><code>run_simulation_pipeline</code></td><td>Manual</td><td>Waits for Kafka lag, computes features, runs inference <b>with</b> behavioural aggregates</td></tr>
+    <tr><td><code>variant_competition</code></td><td>Manual</td><td>Runs several variants against one segment and ranks them</td></tr>
+    <tr><td><code>drift_check</code></td><td>03:00 UTC daily</td><td>Flags segments not retrained in 7 days (an age check, not statistical drift)</td></tr>
+  </table>
+  <h2>6.4 Design versus build</h2>
+  <div class="box gold">
+    <h4>Where the build diverges from the plan</h4>
+    <ul>
+      <li>Simulations started from the dashboard or API use the segment <i>definition</i> only; behavioural aggregates reach the prompt only in <code>run_simulation_pipeline</code>.</li>
+      <li>Qdrant embeddings are written but never read during inference.</li>
+      <li><code>POST /simulate/run/sync</code> does the same work inside the request and is not rate limited.</li>
+    </ul>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>6 · Architecture</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s7">
+  <div class="eyebrow">07 · The perimeter</div>
+  <h1>Isolation in code, privacy <em>before storage</em></h1>
+  <h2>7.1 Authentication and roles</h2>
+  <p>Requests carry a bearer JWT (HS256, shared secret) or an <code>X-API-Key</code>. API keys are random 256-bit values, shown once and stored
+    only as a SHA-256 hash; a fast hash is appropriate for random keys, unlike passwords, and the reason is recorded because static analysis
+    flags it. With <code>AUTH_REQUIRED=false</code>, the local default, every request runs as an admin guest.</p>
+  <table>
+    <tr><th>Role</th><th>Can</th></tr>
+    <tr><td><code>viewer</code></td><td>Read segments, campaigns and simulation results</td></tr>
+    <tr><td><code>analyst</code></td><td>Viewer, plus read the audit log</td></tr>
+    <tr><td><code>marketer</code></td><td>Analyst, plus write segments and campaigns, run simulations, list API keys</td></tr>
+    <tr><td><code>admin</code></td><td>Everything, including members, creating and revoking API keys, and deleting the organization's data</td></tr>
+  </table>
+  <h2>7.2 Tenancy</h2>
+  <p>Migration 004 adds <code>org_id</code> to every tenant table, and every query filters on the token's organization. Cache keys are scoped by
+    organization too, after the audit found that cached runs could cross tenants (§9). Isolation is enforced in application code, not by
+    PostgreSQL row-level security, so a single missed filter would leak data; a cross-tenant regression test guards the main routes.</p>
+  <h2>7.3 Privacy in ingestion</h2>
+  <div class="flow">
+    <div class="st"><b>Producers</b>page view, purchase, session; Avro-validated</div><div class="ar">→</div>
+    <div class="st r"><b>Anonymize first</b>ids and emails → HMAC-SHA256; IPv4 cut to 3 octets; IPv6 dropped</div><div class="ar">→</div>
+    <div class="st"><b>Insert</b><code>behavioral_events</code>, unique by event id</div><div class="ar">→</div>
+    <div class="st"><b>Redis counters</b>only for rows actually inserted</div>
+  </div>
+  <p>Malformed messages go to a dead-letter topic instead of stopping the consumer. Segment names and stimulus text written by users reach
+    the model as written and are not anonymized; the documentation tells users not to put personal data in them.</p>
+  <h2>7.4 Production guards and audit</h2>
+  <p>With <code>ENV=production</code>, startup fails if the JWT secret is a known default or shorter than 32 characters, ingestion fails if
+    <code>PII_SALT</code> is the development salt, the development-token endpoint is disabled, and the seed and clear endpoints refuse. Every
+    authenticated write is recorded in <code>audit_events</code> with its status code; a failed audit write is logged and does not fail the
+    request.</p>
+  <h2>7.5 Known limits</h2>
+  <table>
+    <tr><th>Limit</th><th>Consequence</th></tr>
+    <tr><td>No row-level security</td><td>Isolation depends on every query remembering its filter</td></tr>
+    <tr><td>HS256 only</td><td>Tokens from an external identity provider (RS256 through JWKS) cannot be verified; SSO is not implemented</td></tr>
+    <tr><td>Rate limiter fails open</td><td>If Redis is down, simulations are allowed rather than blocked</td></tr>
+    <tr><td>Synchronous endpoint unlimited</td><td>A caller can run up model cost without the per-organization limit</td></tr>
+    <tr><td>Staging runs with authentication off</td><td>Documented; whether to change it is an owner decision</td></tr>
+  </table>
+  <div class="foot"><b>O<i>PB</i></b><span>7 · The perimeter</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s8">
+  <div class="eyebrow">08 · Persona inference</div>
+  <h1>From a segment definition <em>to one number</em></h1>
+  <h2>8.1 The prompt</h2>
+  <p><code>ml/synthetic_data/persona_context_builder.py</code> builds the system prompt from the segment's demographics (age range, location,
+    data window), its behavioural aggregates when available (purchase frequency, basket size, session depth, conversion rate, category
+    diversity, recency), its category interests, and response instructions: a JSON format and a calibration scale. The prompt is identical for
+    every stimulus with the same segment and goal, which lets provider-side prompt caching apply.</p>
+  <h2>8.2 Goal and medium</h2>
+  <p>Each stimulus states a <b>goal</b>: <code>purchase</code> (default), <code>click</code> or <code>signup</code>. The goal sets how the scale is
+    worded ("extremely likely to purchase immediately", "extremely likely to click right away"). The default prompt is byte-for-byte what it
+    was before goals existed, so earlier results stay comparable. A stimulus may also state its <b>medium</b>, such as "news headline" or "email
+    subject line": optional, one line, at most 60 characters, adding one sentence. Both fields were added because of the evaluation (§11).</p>
+  <h2>8.3 Model call and validation</h2>
+  <ul>
+    <li>Default model <code>claude-sonnet-4-6</code>, temperature 0.7; three retries with exponential backoff on connection, rate-limit and server errors.</li>
+    <li>Replies are cached on disk, keyed by model, prompts, temperature and token limit.</li>
+    <li>Markdown fences are stripped, three keys are required, the likelihood is clamped to [0, 1] and an unknown sentiment becomes neutral; invalid JSON fails the run.</li>
+    <li>The Anthropic SDK is capped below 1.0, because 1.0 removes the <code>temperature</code> argument the client sends.</li>
+  </ul>
+  <h2>8.4 The conversion score</h2>
+  <p>The score is the model's own likelihood plus a fixed adjustment, +0.05 for positive sentiment and −0.08 for negative, clamped to [0, 1].
+    It is a heuristic, neither trained nor calibrated. It has a visible side effect: the model's favourite low answer, 0.30 with negative
+    sentiment, becomes 0.22, and 0.22 is the single most common persona score in the Qwen runs (§12).</p>
+  <div class="cols">
+    <div class="box">
+      <h4>What one reply contains</h4>
+      <p><code>verbatim_response</code>: a short first-person reaction.<br><code>sentiment</code>: positive, neutral or negative.<br>
+        <code>likelihood_to_convert</code>: 0–1.</p>
+    </div>
+    <div class="box red">
+      <h4>What the score is not</h4>
+      <p>Not a probability: it has not been calibrated against outcomes. Not a sample mean: one reply stands for a whole segment, with no
+        interval per variant.</p>
+    </div>
+  </div>
+  <h2>8.5 Embeddings and staleness</h2>
+  <p>The extraction DAG describes a segment's aggregates in text, encodes it with <code>all-MiniLM-L6-v2</code> (384 dimensions) and stores it in
+    Qdrant. Inference does not read these vectors today. The drift detector flags segments not retrained in seven days; it is an age check,
+    not a test of distribution shift. Both are honest building blocks for later work (semantic similarity rating in §15 reuses the same
+    encoder) but neither affects a score today.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>8 · Persona inference</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page tight" id="s9">
+  <div class="eyebrow">09 · Hardening</div>
+  <h1>What two audits found, <em>and the rule each left</em></h1>
+  <p class="lead">Before a platform's numbers can be trusted, its runs must finish, its tenants must stay apart and its deployment must work.
+    An audit in November and another in December found that none of these was guaranteed.</p>
+  <h2>9.1 Backend and data (November)</h2>
+  <table>
+    <tr><th>What happened</th><th>Cause</th><th>Rule</th></tr>
+    <tr><td>Audit events were never saved</td><td>The middleware opened its own session and never committed</td><td>A session you open, you commit</td></tr>
+    <tr><td>A fast worker could update zero rows</td><td>The job was enqueued before the request committed</td><td>Commit, then publish</td></tr>
+    <tr><td>A queue outage left runs pending forever</td><td>Nothing marked them failed</td><td>Every exit path sets a final status</td></tr>
+    <tr><td>A timed-out job stayed running</td><td>Cancellation is not an <code>Exception</code></td><td>Handle cancellation explicitly</td></tr>
+    <tr><td>Async endpoints stalled under load</td><td>Blocking calls ran on the event loop</td><td>Move blocking work to threads</td></tr>
+    <tr><td>Queue-depth metric was meaningless</td><td><code>inc()</code> and <code>dec()</code> ran in different processes</td><td>Read shared state when scraped</td></tr>
+    <tr><td>Metric cardinality grew without limit</td><td>Raw paths with UUIDs as labels</td><td>Label with route templates</td></tr>
+    <tr><td>Cached runs could cross tenants</td><td>Cache keys had no organization</td><td>Scope every key by tenant</td></tr>
+    <tr><td>Duplicate events inflated profiles</td><td>Counters updated when the insert was skipped</td><td>Count only rows inserted</td></tr>
+    <tr><td>Production could start with a default secret or salt</td><td>Only a warning was logged</td><td>Fail fast on insecure defaults</td></tr>
+    <tr><td>CI integration tests ran on an empty database</td><td>No migration step</td><td>CI builds the schema it tests</td></tr>
+  </table>
+  <h2>9.2 Deployment (December)</h2>
+  <table>
+    <tr><th>Finding</th><th>Effect</th><th>Fix</th></tr>
+    <tr><td>A dependency bot moved the API image to Python 3.15</td><td>56 locked compiled packages have no 3.15 wheels; the deploy failed</td><td>Back to 3.11, matching CI; bot told to skip minor and major Python updates</td></tr>
+    <tr><td>Image omitted <code>ml/</code> and <code>ingestion/</code></td><td>API and worker could not import</td><td>Copy both</td></tr>
+    <tr><td><code>uv run</code> on a read-only root filesystem</td><td>The pod could not start: uv writes its cache at launch</td><td>Virtualenv on PATH; run commands directly</td></tr>
+    <tr><td>Deploy called a migration command that did not exist</td><td>Migrations never ran</td><td>Add <code>python -m api.migrate</code>, tested twice on a live database</td></tr>
+    <tr><td>Rollback ran when any earlier job failed</td><td>Production rolled back on ordinary failures elsewhere</td><td>Only when the production deploy itself failed</td></tr>
+    <tr><td>Alert rules queried metric names the API does not export</td><td>No production alert could fire</td><td>Use the exported <code>spb_</code> names; a test fails on drift</td></tr>
+    <tr><td>31 locked Python packages with known vulnerabilities</td><td>Exposure in JWT, HTTP and cryptography libraries</td><td>Lock upgraded; 0 remain</td></tr>
+    <tr><td>SQLAlchemy 2.1 no longer installs greenlet</td><td>The upgraded image failed at import; local runs hid it</td><td>Require the <code>asyncio</code> extra</td></tr>
+  </table>
+  <div class="box gold">
+    <h4>What CI could not see</h4>
+    <p>Every one of the December defects passed CI. Unit and integration tests run from a developer environment, not from the image on a
+      read-only filesystem, and nothing compared alert queries with exported metrics. The image was therefore built and run end to end against
+      throwaway PostgreSQL and Redis containers, and a test now ties the alert files to the metrics module. The Kubernetes manifests have still
+      not been applied to a cluster; the first deploy after the merge is their real test.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>9 · Hardening</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s10">
+  <div class="eyebrow">10 · Evaluation design</div>
+  <h1>Real tests, known winners, <em>one change at a time</em></h1>
+  <h2>10.1 Data and inclusion</h2>
+  <p>The exploratory set of the Upworthy Research Archive [7] (CC BY 4.0). A test is used when it compares headlines only (same image and
+    excerpt), each headline has at least 1,000 impressions, the best headline beats the runner-up in a two-sided test at <i>p</i> &lt; 0.05,
+    and it was not run between 25 June 2013 and 10 January 2014, when randomization was unreliable according to the archive's 2024
+    correction. 282 tests qualify; 200 are drawn with seed 42.</p>
+  <table>
+    <tr><th>Headlines per test</th><th class="n">2</th><th class="n">3</th><th class="n">4</th><th class="n">5</th><th class="n">6</th><th class="n">7</th><th class="n">8</th><th class="n">Total</th></tr>
+    <tr><td>Tests</td><td class="n">40</td><td class="n">15</td><td class="n">91</td><td class="n">18</td><td class="n">29</td><td class="n">6</td><td class="n">1</td><td class="n">200</td></tr>
+  </table>
+  <p class="cap">803 headlines in all. Random choice picks the winner in 28.6&nbsp;% of these tests on average.</p>
+  <h2>10.2 Task</h2>
+  <p>Every headline in a test is scored as a stimulus, with the excerpt as body copy and "Read more" as the call to action. All persona versions
+    use one segment, "US news readers", country United States. A version is credited when its top score goes to the real winner; ties share
+    the credit. Each stimulus is scored once at temperature 0.7, and every version goes through the same scoring (§8.4).</p>
+  <h2>10.3 Prompt versions</h2>
+  <table>
+    <tr><th>Version</th><th>System prompt</th><th>Differs from</th><th>Fingerprint</th></tr>
+    <tr><td><code>persona</code></td><td>The app's persona prompt, unchanged (purchase wording)</td><td>—</td><td class="mono">d22ace0e5f159640</td></tr>
+    <tr><td><code>persona_click</code></td><td>Same, outcome hand-reworded to clicking a news story</td><td><code>persona</code>: wording</td><td class="mono">abb2710b85a72f4f</td></tr>
+    <tr><td><code>goal_click</code></td><td>The prompt the app now builds for <code>goal="click"</code></td><td><code>persona_click</code>: generic wording</td><td class="mono">227cf77dc2b956ce</td></tr>
+    <tr><td><code>medium_click</code></td><td>Same, with <code>medium="news headline"</code></td><td><code>goal_click</code>: one sentence</td><td class="mono">fc38ef909e494a0d</td></tr>
+    <tr><td><code>baseline</code></td><td>Short prompt with no persona, asking how likely a reader is to click</td><td><code>persona_click</code>: no persona</td><td class="mono">d7fdcdefb06dd6b8</td></tr>
+  </table>
+  <h2>10.4 Models</h2>
+  <table>
+    <tr><th>Model</th><th>Runtime</th><th class="n">Tests</th><th>Notes</th></tr>
+    <tr><td>Qwen 3 4B Instruct (Q4_K_M)</td><td>Ollama, local</td><td class="n">200</td><td>JSON-constrained output, thinking off; ≈ 1.2 s per call</td></tr>
+    <tr><td>Gemma 4 26B (A4B, QAT)</td><td>Ollama, local</td><td class="n">200</td><td>Same settings; ≈ 6.4 s per call; 3 GPU crashes, each retried</td></tr>
+    <tr><td>Claude Sonnet 4.6</td><td>Anthropic API</td><td class="n">10</td><td>The model the app uses; smoke test, $0.43, capped at $1</td></tr>
+  </table>
+  <h2>10.5 Statistics</h2>
+  <p>95&nbsp;% intervals from 2,000 bootstrap resamples of tests; differences paired by test (§4.5). The harness reports eleven differences per
+    run without multiplicity correction, so individual differences near the edge of significance are read with caution (§14).</p>
+  <div class="foot"><b>O<i>PB</i></b><span>10 · Evaluation design</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s11">
+  <div class="eyebrow">11 · Results</div>
+  <h1>The plain prompt wins; <em>the persona trails it</em></h1>
+  <h2>11.1 Qwen 3 4B, 200 tests</h2>
+  <p class="small muted">Runs 20261126-3arm, -qwen-4arm and -qwen-5arm; 0 failures; later runs reused cached replies, so versions share draws.</p>
+  <div class="bar"><span class="lab">Random choice</span><div class="track"><div class="fill" style="width:57.2%;background:#9CA3AF">28.6&nbsp;%</div></div></div>
+  <div class="bar"><span class="lab"><code>persona</code> (purchase wording)</span><div class="track"><div class="fill" style="width:55.6%;background:var(--primary-60)">27.8&nbsp;%</div></div></div>
+  <div class="bar"><span class="lab"><code>goal_click</code> (app, generic)</span><div class="track"><div class="fill" style="width:60.6%;background:var(--primary-60)">30.3&nbsp;%</div></div></div>
+  <div class="bar"><span class="lab"><code>medium_click</code> (+ news headline)</span><div class="track"><div class="fill" style="width:65.2%;background:var(--primary-60)">32.6&nbsp;%</div></div></div>
+  <div class="bar"><span class="lab"><code>persona_click</code> (hand-reworded)</span><div class="track"><div class="fill" style="width:72%;background:var(--primary)">36.0&nbsp;%</div></div></div>
+  <div class="bar"><span class="lab"><code>baseline</code> (no persona)</span><div class="track"><div class="fill" style="width:79.8%;background:var(--gold)">39.9&nbsp;%</div></div></div>
+  <div class="cols" style="margin-top:6px">
+    <table>
+      <tr><th>Version</th><th class="n">Winner</th><th class="n">95&nbsp;% interval</th><th class="n">Tied tops</th></tr>
+      <tr><td><code>persona</code></td><td class="n">27.8&nbsp;%</td><td class="n">22.8–32.8</td><td class="n">85</td></tr>
+      <tr><td><code>persona_click</code></td><td class="n">36.0&nbsp;%</td><td class="n">30.4–41.7</td><td class="n">83</td></tr>
+      <tr><td><code>goal_click</code></td><td class="n">30.3&nbsp;%</td><td class="n">24.7–35.7</td><td class="n">72</td></tr>
+      <tr><td><code>medium_click</code></td><td class="n">32.6&nbsp;%</td><td class="n">27.2–38.4</td><td class="n">59</td></tr>
+      <tr><td><code>baseline</code></td><td class="n">39.9&nbsp;%</td><td class="n">34.1–45.4</td><td class="n">92</td></tr>
+    </table>
+    <table>
+      <tr><th>Paired difference</th><th class="n">Points</th><th class="n">95&nbsp;% interval</th></tr>
+      <tr><td>persona_click − persona</td><td class="n">+8.3</td><td class="n">+3.2 to +13.5</td></tr>
+      <tr><td>persona − baseline</td><td class="n">−12.1</td><td class="n">−17.6 to −6.8</td></tr>
+      <tr><td>persona_click − baseline</td><td class="n">−3.8</td><td class="n">−8.5 to +0.5</td></tr>
+      <tr><td>goal_click − persona_click</td><td class="n">−5.7</td><td class="n">−10.4 to −1.3</td></tr>
+      <tr><td>goal_click − persona</td><td class="n">+2.5</td><td class="n">−1.0 to +6.2</td></tr>
+      <tr><td>medium_click − goal_click</td><td class="n">+2.3</td><td class="n">−1.5 to +6.4</td></tr>
+      <tr><td>medium_click − baseline</td><td class="n">−7.3</td><td class="n">−12.0 to −2.5</td></tr>
+    </table>
+  </div>
+  <p><b>Reading.</b> Purchase wording on click data performs at chance. Asking about the outcome actually measured adds 8.3 points, the one
+    clearly significant gain. The app's generic click wording recovers only 2.5 of them; the hand rewording also called the stimulus a news
+    headline and the person a reader, and was written knowing the data, so part of its lead may be tailoring. Stating the medium recovers
+    another 2.3 points and cuts top-score ties from 72 to 59, but leaves the app 7.3 points below the plain prompt.</p>
+  <h2>11.2 Gemma 4 26B, 200 tests</h2>
+  <table>
+    <tr><th>Version</th><th class="n">Winner</th><th class="n">95&nbsp;% interval</th><th class="n">Tied tops</th><th>Paired difference</th><th class="n">Points (95&nbsp;% interval)</th></tr>
+    <tr><td><code>persona</code></td><td class="n">24.3&nbsp;%</td><td class="n">19.7–29.4</td><td class="n">55</td><td>persona_click − persona</td><td class="n">+4.5 (−1.4 to +10.3)</td></tr>
+    <tr><td><code>persona_click</code></td><td class="n">28.7&nbsp;%</td><td class="n">23.3–34.8</td><td class="n">41</td><td>persona_click − baseline</td><td class="n">−7.0 (−13.5 to −0.1)</td></tr>
+    <tr><td><code>baseline</code></td><td class="n">35.7&nbsp;%</td><td class="n">30.0–41.9</td><td class="n">58</td><td>persona − baseline</td><td class="n">−11.4 (−18.0 to −4.3)</td></tr>
+  </table>
+  <p>Same order, lower levels: the larger model (26B parameters, about 4B active per token) did worse with every prompt and tied less often without being more accurate.</p>
+  <h2>11.3 Claude Sonnet 4.6, 10 tests, and an interim lead that vanished</h2>
+  <p>On ten tests (random 24.2&nbsp;%), <code>persona</code> scored 30.0&nbsp;%, <code>persona_click</code> 35.0&nbsp;% and <code>baseline</code> 38.3&nbsp;%, with
+    intervals spanning roughly 0–67&nbsp;%: the same order, and far fewer ties, but no evidence. On Gemma, <code>persona_click</code> led the plain
+    prompt by 5 points after 57 tests; by 155 tests the lead was gone, and at 200 it trailed by 7. Interim numbers are noise.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>11 · Results</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s12">
+  <div class="eyebrow">12 · Exploratory analysis</div>
+  <h1>Score shape, ordering, and <em>clicks actually captured</em></h1>
+  <p class="lead">Top-1 credit uses one bit per test. Two further measures use the whole ranking and map to money. They were computed for this
+    review from the stored replies of the two 200-test runs, after the results above, and carry no intervals: read them as exploratory.</p>
+  <h2>12.1 Definitions</h2>
+  <ul>
+    <li><b>Pairwise ordering accuracy:</b> over every pair of headlines in a test with different click-through rates, the share the version
+      ordered correctly, a tie counting one half. A coin scores 50&nbsp;%. It is a linear transform of Kendall's τ with ties.</li>
+    <li><b>Captured click-through:</b> the click-through rate of the version's chosen headline (averaged across tied tops) as a share of the best
+      headline's, averaged across tests. Random choice captures 63.0&nbsp;% on this sample; a perfect picker 100&nbsp;%.</li>
+  </ul>
+  <h2>12.2 Results</h2>
+  <table>
+    <tr><th>Model</th><th>Version</th><th class="n">Distinct scores</th><th class="n">Most common score (share)</th><th class="n">Pairwise ordering</th><th class="n">Captured CTR</th></tr>
+    <tr><td rowspan="5">Qwen 3 4B</td><td><code>persona</code></td><td class="n">12</td><td class="n">0.22 (44.6&nbsp;%)</td><td class="n">50.4&nbsp;%</td><td class="n">62.6&nbsp;%</td></tr>
+    <tr><td><code>persona_click</code></td><td class="n">19</td><td class="n">0.22 (25.2&nbsp;%)</td><td class="n">54.1&nbsp;%</td><td class="n">67.9&nbsp;%</td></tr>
+    <tr><td><code>goal_click</code></td><td class="n">16</td><td class="n">0.22 (35.7&nbsp;%)</td><td class="n">51.0&nbsp;%</td><td class="n">64.1&nbsp;%</td></tr>
+    <tr><td><code>medium_click</code></td><td class="n">18</td><td class="n">0.22 (32.3&nbsp;%)</td><td class="n">53.1&nbsp;%</td><td class="n">65.9&nbsp;%</td></tr>
+    <tr><td><code>baseline</code></td><td class="n">18</td><td class="n">0.80 (28.9&nbsp;%)</td><td class="n">56.1&nbsp;%</td><td class="n">69.6&nbsp;%</td></tr>
+    <tr><td rowspan="3">Gemma 4 26B</td><td><code>persona</code></td><td class="n">22</td><td class="n">0.02 (28.8&nbsp;%)</td><td class="n">46.1&nbsp;%</td><td class="n">60.2&nbsp;%</td></tr>
+    <tr><td><code>persona_click</code></td><td class="n">26</td><td class="n">0.07 (23.2&nbsp;%)</td><td class="n">48.3&nbsp;%</td><td class="n">61.9&nbsp;%</td></tr>
+    <tr><td><code>baseline</code></td><td class="n">26</td><td class="n">0.45 (29.6&nbsp;%)</td><td class="n">56.7&nbsp;%</td><td class="n">67.7&nbsp;%</td></tr>
+    <tr><td colspan="2">Random choice</td><td class="n">—</td><td class="n">—</td><td class="n">50.0&nbsp;%</td><td class="n">63.0&nbsp;%</td></tr>
+  </table>
+  <div class="bar"><span class="lab">Captured CTR, Qwen <code>persona</code></span><div class="track"><div class="fill" style="width:62.6%;background:var(--primary-60)">62.6&nbsp;%</div></div></div>
+  <div class="bar"><span class="lab">Random choice</span><div class="track"><div class="fill" style="width:63%;background:#9CA3AF">63.0&nbsp;%</div></div></div>
+  <div class="bar"><span class="lab">Captured CTR, Qwen <code>baseline</code></span><div class="track"><div class="fill" style="width:69.6%;background:var(--gold)">69.6&nbsp;%</div></div></div>
+  <h2>12.3 What this adds</h2>
+  <ul>
+    <li><b>The persona with purchase wording is chance on every measure.</b> On Qwen it orders pairs like a coin (50.4&nbsp;%) and captures what random
+      choice captures; on Gemma it does slightly worse than both.</li>
+    <li><b>The 0.22 spike is the scoring heuristic at work.</b> 44.6&nbsp;% of Qwen persona scores are exactly 0.22, a 0.30 reply with negative
+      sentiment after the −0.08 adjustment (§8.4). Click wording halves the spike, which is one way it helps.</li>
+    <li><b>The plain prompt is weakly but consistently informative.</b> It orders 56–57&nbsp;% of pairs correctly on both models and captures about
+      seven points of click-through above random. That is the level reported in published work [8, 9] and far from a usable forecaster.</li>
+    <li><b>Captured lift is the business number.</b> Against random, the best prompt here recovers about 6.6 points of the best headline's
+      click-through on Qwen. A bandit (§4.6) is the mechanism that could turn a signal this weak into money.</li>
+  </ul>
+  <div class="foot"><b>O<i>PB</i></b><span>12 · Exploratory analysis</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s13">
+  <div class="eyebrow">13 · The product surface</div>
+  <h1>Where a marketer <em>meets the score</em></h1>
+  <p class="lead">The React dashboard covers the full flow: define an audience, launch variants, watch progress live and compare results.
+    Screenshots are from the local stack with seeded data.</p>
+  <div class="cols">
+    <div class="fig"><img class="shot" src="../screenshots/dashboard.png" alt="Dashboard overview"><div class="cap">Home: headline figures and the four areas of the app.</div></div>
+    <div class="fig"><img class="shot" src="../screenshots/campaign-launcher.png" alt="Campaign launcher"><div class="cap">Campaign launcher, first step: name, description and target segment; variants, goal and medium follow.</div></div>
+    <div class="fig"><img class="shot" src="../screenshots/segment-builder.png" alt="Segment builder"><div class="cap">Segment builder: name, description, age range and geography that become the persona.</div></div>
+    <div class="fig"><img class="shot" src="../screenshots/analytics.png" alt="Analytics"><div class="cap">Analytics: daily average score and comparison by stimulus type.</div></div>
+  </div>
+  <h2>13.1 What the surface does and does not tell the user</h2>
+  <div class="cols">
+    <div class="box green">
+      <h4>Done well</h4>
+      <ul>
+        <li>The goal and medium are asked in plain words where the variant is written.</li>
+        <li>Each result shows the first-person reaction next to the score, so the user can judge the reasoning.</li>
+        <li>Progress streams live over a WebSocket until the run completes or fails.</li>
+      </ul>
+    </div>
+    <div class="box red">
+      <h4>Gaps</h4>
+      <ul>
+        <li>No evaluation status or uncertainty is shown next to the score (recommended in §3).</li>
+        <li>Segment detail shows affinity percentages computed from list order, not data.</li>
+        <li>Dark mode has unreadable headings; the login page offers no SSO.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>13 · The product surface</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s14">
+  <div class="eyebrow">14 · Critical review</div>
+  <h1>What the evidence <em>does not establish</em></h1>
+  <h2>14.1 Threats to validity</h2>
+  <table>
+    <tr><th>Type</th><th>Threat</th><th>Effect on the conclusions</th></tr>
+    <tr><td>Construct</td><td>Headline clicks on a news site are not purchases, sign-ups or campaign revenue</td><td>The persona might do better on the outcomes the product targets; this data cannot show it</td></tr>
+    <tr><td>Construct</td><td>One generic segment; Upworthy has no audience demographics</td><td>The persona was never given a real, specific audience</td></tr>
+    <tr><td>Internal</td><td><code>persona_click</code> was written knowing the data were news headlines</td><td>Its lead over the app's generic wording may be partly tailoring</td></tr>
+    <tr><td>Internal</td><td>The same agent wrote the prompts and the harness</td><td>Mitigated by fingerprints, fixed seeds and reporting every run, not removed</td></tr>
+    <tr><td>Internal</td><td>Local runs are JSON-constrained with thinking off; the Claude path is not</td><td>Results across models are not like for like</td></tr>
+    <tr><td>External</td><td>Clear winners only (<i>p</i> &lt; 0.05), from 2013–2015</td><td>Close races, the common case in practice, are untested</td></tr>
+    <tr><td>External</td><td>The model the app uses ran on ten tests</td><td>Nothing is known about Claude at a useful scale</td></tr>
+    <tr><td>Statistical</td><td>Eleven differences per run, no multiplicity correction</td><td>Borderline differences (e.g. −7.0, −13.5 to −0.1) may not survive Holm</td></tr>
+    <tr><td>Statistical</td><td>Detecting 3 points needs ≈ 730 tests; only 282 qualify</td><td>Every goal and medium comparison so far is underpowered</td></tr>
+    <tr><td>Contamination</td><td>The archive is public</td><td>A model may have seen it in training; that would favour, not hurt, the persona</td></tr>
+    <tr><td>Analysis</td><td>Chapter 12 measures were chosen after the main results</td><td>Exploratory; to be pre-registered on the confirmatory set</td></tr>
+  </table>
+  <h2>14.2 Limits of the system</h2>
+  <ul>
+    <li><b>The interactive path ignores behaviour.</b> The product's distinctive input, observed behaviour, reaches the prompt only through one DAG.</li>
+    <li><b>One reply per variant.</b> No sampling, no interval per variant, and the cache makes reruns identical.</li>
+    <li><b>Uncalibrated score.</b> The 0–1 value is not a probability and should not be presented as one.</li>
+    <li><b>Stereotype risk.</b> Persona reactions can carry demographic stereotypes [6]; reactions must be read, not only scores.</li>
+    <li><b>Isolation by convention.</b> Without row-level security, a missed filter leaks data across organizations.</li>
+    <li><b>Infrastructure untested on a cluster.</b> The image is tested end to end, the manifests are not.</li>
+  </ul>
+  <div class="box red">
+    <h4>A convincing demo can hide a missing link</h4>
+    <p>Ingestion, features and inference each work and each has tests. But the path a user clicks through does not connect behavioural data to
+      the prompt, and a persona that sounds right picked winners no better than chance. Layer tests could not have shown either; only an
+      end-to-end test against real outcomes did.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>14 · Critical review</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s15">
+  <div class="eyebrow">15 · Research roadmap</div>
+  <h1>From "predicts the winner" to <em>"finds it sooner"</em></h1>
+  <p class="lead">The first claim has been tested and is not supported. The second can be tested, and published work suggests it holds even
+    when the predictor is weak [8].</p>
+  <h2>15.1 Techniques</h2>
+  <table>
+    <tr><th>#</th><th>Technique</th><th>What it fixes</th><th>Impact</th><th>Cost</th></tr>
+    <tr><td>1</td><td>Semantic similarity rating [12]</td><td>Coarse scores, ties, the 0.22 spike</td><td>High</td><td>Low</td></tr>
+    <tr><td>2</td><td>Pairwise comparison in both orders + Bradley–Terry [13, 21]</td><td>Ties; pointwise scoring ranks poorly</td><td>High</td><td>Medium</td></tr>
+    <tr><td>3</td><td>Repeated sampling and model ensembles [14]</td><td>One reply per segment; no uncertainty</td><td>Medium</td><td>Low</td></tr>
+    <tr><td>4</td><td>Token-probability scores (local models)</td><td>Discrete scores</td><td>Medium</td><td>Low</td></tr>
+    <tr><td>5</td><td>Training on real outcomes [10, 11]</td><td>No training signal</td><td>Highest</td><td>High</td></tr>
+    <tr><td>6</td><td>Model prior for a bandit test [8]</td><td>Turns a weak predictor into clicks saved</td><td>High</td><td>Medium</td></tr>
+    <tr><td>7</td><td>Prediction-powered inference [15, 16]</td><td>Valid error bars from a small real sample</td><td>High</td><td>Medium</td></tr>
+    <tr><td>8</td><td>Tuning/test split, pre-registration, Holm, power</td><td>Overfitting prompts to the test data</td><td>High</td><td>Low</td></tr>
+    <tr><td>9</td><td>Calibration (isotonic or logistic)</td><td>The score is not a probability</td><td>Medium</td><td>Low</td></tr>
+  </table>
+  <p class="small muted">Impact and cost are relative estimates for this codebase, not measurements.</p>
+  <h2>15.2 Phases</h2>
+  <table>
+    <tr><th>Phase</th><th>Work</th><th>Cost</th><th>Done when</th></tr>
+    <tr><td>1. Harness</td><td>Kendall τ, captured lift, Holm, frozen tuning/test split</td><td>Free, ≈ 1 day</td><td>Every run reports these on a fixed split</td></tr>
+    <tr><td>2. Scoring</td><td>Similarity rating; pairwise + Bradley–Terry; sampling if ties remain</td><td>Free on Qwen</td><td>A method beats the plain prompt on held-out tests, after correction</td></tr>
+    <tr><td>3. Claude</td><td>Best method from phase 2 on 200+ tests</td><td>≈ $8–25, approved and capped</td><td>The result holds on the model the app uses</td></tr>
+    <tr><td>4. Product</td><td>Bandit prior in <code>variant_competition</code>; prediction-powered pilot; calibrated scores</td><td>Medium</td><td>An Upworthy replay loses fewer clicks than an even split</td></tr>
+    <tr><td>5. Training</td><td>Ranker or fine-tune on exploratory outcomes; later, the platform's own events</td><td>High</td><td>Beats phase 2 on the confirmatory set</td></tr>
+  </table>
+  <h2>15.3 Decision rules, fixed in advance</h2>
+  <table>
+    <tr><th>Outcome</th><th>Decision</th></tr>
+    <tr><td>A phase-2 method beats the plain prompt on held-out data</td><td>Ship it as the default scorer; re-run on Claude</td></tr>
+    <tr><td>No method beats the plain prompt</td><td>Make the plain prompt the default; keep personas for qualitative reactions only</td></tr>
+    <tr><td>The bandit replay saves clicks even with a weak predictor</td><td>Lead the product claim with it</td></tr>
+    <tr><td>Nothing beats random on held-out data</td><td>Stop quoting prediction accuracy; position the product as a drafting and review tool</td></tr>
+  </table>
+  <div class="foot"><b>O<i>PB</i></b><span>15 · Research roadmap</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page" id="s16">
+  <div class="eyebrow">16 · Conclusion</div>
+  <h1>Sound enough to measure, <em>not yet worth trusting</em></h1>
+  <h2>16.1 Answers to the research questions</h2>
+  <table>
+    <tr><th>RQ</th><th>Answer</th></tr>
+    <tr><td>RQ1 · Better than chance?</td><td><b>Only when the question matches the outcome, and only slightly.</b> With the app's default purchase wording, the
+      persona picked headline winners at chance on both local models (27.8&nbsp;% and 24.3&nbsp;% against 28.6&nbsp;%) and ordered pairs like a coin. Click
+      wording lifted Qwen to 36.0&nbsp;%, a significant 8.3 points.</td></tr>
+    <tr><td>RQ2 · Does the persona add anything?</td><td><b>Not on this data.</b> A plain prompt with no persona beat every persona version on both models,
+      significantly in three of four like-for-like comparisons, and captured more clicks. This matches published work [8, 9]. The persona may
+      still help on purchases, real segments or behavioural detail, which this data cannot test.</td></tr>
+    <tr><td>RQ3 · Is the platform dependable?</td><td><b>Largely, after two audits.</b> Runs reach a final status, tenants are separated in code and cache,
+      identifiers are anonymized before storage, production refuses insecure defaults, and the image now builds and runs on a read-only
+      filesystem with zero known-vulnerable packages. Remaining gaps: no row-level security, HS256 only, an unlimited synchronous endpoint,
+      and manifests untested on a cluster.</td></tr>
+    <tr><td>RQ4 · Actual value now?</td><td><b>A well-built drafting and review tool with an unproven predictor,</b> and an evaluation harness that can tell the
+      difference. Value as a filter, as explanation or through faster discovery has not been measured; §3.4 and §15 say how it would be.</td></tr>
+  </table>
+  <h2>16.2 Actual value</h2>
+  <p>The project's most durable asset is not the persona but the ability to check it. The harness turned an intuition ("the persona sounds
+    right") into a number with an interval, found that the default wording was asking the wrong question, led to the <code>goal</code> and
+    <code>medium</code> fields, and then showed that even the corrected persona does not beat a simpler prompt. That is a negative result,
+    reached cheaply (two local runs at no API cost, one Claude smoke test for $0.43), before any customer relied on the score.</p>
+  <p>The engineering work matters for the same reason. A score from a run that silently stayed <code>pending</code>, from a cache shared across
+    tenants or from an image that could not start would not be evidence of anything. Two audits closed those paths, and the second showed that a
+    green CI is not a working deployment.</p>
+  <h2>16.3 What would change this verdict</h2>
+  <ul>
+    <li>A scoring method that beats the plain prompt on held-out Upworthy tests after multiplicity correction, confirmed on Claude.</li>
+    <li>A bandit replay in which the model's prior loses fewer clicks than an even split.</li>
+    <li>A pilot on a customer's own past campaigns, with purchases or sign-ups as outcomes, where the sandbox beats the team's own written guess.</li>
+  </ul>
+  <div class="box gold">
+    <h4>Central finding</h4>
+    <p>The platform is now sound enough that its numbers mean what they say. What they say, so far, is that a persona prompt does not pick
+      real winners better than a plain question, and that matching the question to the outcome matters more than describing the person. The
+      honest product claim today is drafting, review and governance; the testable one for tomorrow is finding winners sooner with less wasted
+      spend.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>16 · Conclusion</span><span class="pn"></span></div>
+</section>
+
+
+<section class="page tight" id="sref">
+  <div class="eyebrow">References</div>
+  <h1>References</h1>
+  <ol class="small">
+    <li>Argyle, L. P., Busby, E. C., Fulda, N., Gubler, J. R., Rytting, C. &amp; Wingate, D. (2023). Out of One, Many: Using Language Models to Simulate Human Samples. <i>Political Analysis</i>, 31(3).</li>
+    <li>Horton, J. J. (2023). Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus? NBER Working Paper 31122.</li>
+    <li>Brand, J., Israeli, A. &amp; Ngwe, D. (2023). Using GPT for Market Research. Harvard Business School Working Paper 23-062.</li>
+    <li>Aher, G., Arriaga, R. I. &amp; Kalai, A. T. (2023). Using Large Language Models to Simulate Multiple Humans and Replicate Human Subject Studies. <i>ICML</i>.</li>
+    <li>Santurkar, S., Durmus, E., Ladhak, F., Lee, C., Liang, P. &amp; Hashimoto, T. (2023). Whose Opinions Do Language Models Reflect? <i>ICML</i>.</li>
+    <li>Wang, A., Morgenstern, J. &amp; Dickerson, J. P. (2025). Large language models that replace human participants can harmfully misportray and flatten identity groups. <i>Nature Machine Intelligence</i>.</li>
+    <li>Matias, J. N., Munger, K., Le Quere, M. A. &amp; Ebersole, C. (2021). The Upworthy Research Archive, a time series of 32,487 experiments in U.S. media. <i>Scientific Data</i>, 8. osf.io/jd64p.</li>
+    <li>Ye, Z., Yoganarasimhan, H. &amp; Zheng, Y. (2025). LOLA: LLM-Assisted Online Learning Algorithm for Content Experiments. <i>Marketing Science</i>. arXiv:2406.02611.</li>
+    <li>Maiorano, A. C. (2026). Do Synthetic Personas Predict Real Audience Response? A Sim-to-Real Study Where a No-Persona Baseline Beats Persona-Based Copy Simulation. arXiv:2609.25010 (preprint).</li>
+    <li>Clark, N. Predict, Observe, Retrain: Can a Language Model Learn to Pick A/B Test Winners from Its Own Feedback Loop? SSRN 7323738 (preprint).</li>
+    <li>Jung, J. &amp; An, D. (2026). Grounding Language Models in Revealed Audience Behavior. arXiv:2611.31999 (preprint).</li>
+    <li>Maier, B. F. et al. (2025). LLMs Reproduce Human Purchase Intent via Semantic Similarity Elicitation of Likert Ratings. arXiv:2510.08338.</li>
+    <li>Qin, Z. et al. (2024). Large Language Models are Effective Text Rankers with Pairwise Ranking Prompting. <i>Findings of NAACL</i>. arXiv:2306.17563.</li>
+    <li>Schoenegger, P., Tuminauskaite, I., Park, P. S. &amp; Tetlock, P. E. (2024). Wisdom of the Silicon Crowd: LLM Ensemble Prediction Capabilities Rival Human Crowd Accuracy. <i>Science Advances</i>.</li>
+    <li>Angelopoulos, A. N., Bates, S., Fannjiang, C., Jordan, M. I. &amp; Zrnic, T. (2023). Prediction-powered inference. <i>Science</i>, 382.</li>
+    <li>Valid Survey Simulations with Limited Human Data (2025). arXiv:2510.11408 (preprint).</li>
+    <li>Hevner, A. R., March, S. T., Park, J. &amp; Ram, S. (2004). Design Science in Information Systems Research. <i>MIS Quarterly</i>, 28(1).</li>
+    <li>Kohavi, R., Tang, D. &amp; Xu, Y. (2020). <i>Trustworthy Online Controlled Experiments: A Practical Guide to A/B Testing</i>. Cambridge University Press.</li>
+    <li>Efron, B. &amp; Tibshirani, R. J. (1993). <i>An Introduction to the Bootstrap</i>. Chapman &amp; Hall.</li>
+    <li>Holm, S. (1979). A Simple Sequentially Rejective Multiple Test Procedure. <i>Scandinavian Journal of Statistics</i>, 6(2).</li>
+    <li>Bradley, R. A. &amp; Terry, M. E. (1952). Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons. <i>Biometrika</i>, 39.</li>
+    <li>Byun, Y. et al. (2025). Valid Inference with Imperfect Synthetic Data. arXiv:2508.06635 (preprint).</li>
+  </ol>
+  <div class="box">
+    <h4>Project sources</h4>
+    <p>Repository documents: <code>docs/EVALUATION.md</code>, <code>docs/APPLIED_AI.md</code>, <code>docs/ARCHITECTURE.md</code>,
+      <code>docs/RESEARCH.md</code>, <code>docs/LESSONS_LEARNED.md</code>, <code>docs/BUSINESS_VALUE.md</code>. Run records:
+      <code>data/upworthy/runs/</code> (20261126-3arm, -qwen-4arm, -qwen-5arm, -gemma-3arm, -claude-smoke). Harness:
+      <code>scripts/evaluate_upworthy.py</code>. Chapter 12 figures: <code>docs/thesis/exploratory_metrics.py</code>.</p>
+  </div>
+  <p class="small muted">Several sources are 2026 preprints that have not been peer reviewed; their figures are indicative until replicated.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>References</span><span class="pn"></span></div>
+</section>
+
+<script>
+(function () {
+  var pages = Array.prototype.slice.call(document.querySelectorAll("section.page"));
+  pages.forEach(function (p, i) { var n = p.querySelector(".pn"); if (n) n.textContent = String(i + 1); });
+  document.querySelectorAll(".tp").forEach(function (t) {
+    var target = document.getElementById(t.getAttribute("data-ref"));
+    t.textContent = target ? String(pages.indexOf(target) + 1) : "";
+  });
+})();
+</script>
+</body>
+</html>
